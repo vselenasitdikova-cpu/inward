@@ -1207,10 +1207,11 @@ function autoRit(){
 }
 
 /* ---------- вкладка «Сегодня» ---------- */
+function msgKey(x){var t=String(x.text||""),h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(x.id||"")+"~"+(h>>>0).toString(36)}
 function claudeCard(){
-  var m=(SYNC.msgs||[]).filter(function(x){return !S.msgSeen[x.id]}).slice(-1)[0];
+  var m=(SYNC.msgs||[]).filter(function(x){return !S.msgSeen[msgKey(x)]}).slice(-1)[0];
   if(!m)return "";
-  return '<div class="card claude"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ccap">От Claude · '+e(m.date||"")+'</div><button class="btn link" data-b="msgok" data-id="'+e(m.id)+'">Прочитано</button></div><div class="ctext">'+e(m.text).replace(/\n/g,"<br>")+'</div></div>';
+  return '<div class="card claude"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ccap">От Claude · '+e(m.date||"")+'</div><button class="btn link" data-b="msgok" data-id="'+e(msgKey(m))+'">Прочитано</button></div><div class="ctext">'+e(m.text).replace(/\n/g,"<br>")+'</div></div>';
 }
 /* срок и пинки */
 var LAUNCH="2027-03-01";
