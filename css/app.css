@@ -348,3 +348,34 @@ textarea{font-size:16px}
 @media (prefers-reduced-motion:reduce){.cmedal,.crays,.cburst i,.lvlmedal,.sheet,.modal{animation:none}}
 
 .awards .medals{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 16px}
+
+/* ===================== привал: героиня, кот, огонь ===================== */
+.scene>svg{transition:none}
+.flame.e{animation-duration:.29s}
+.spark.s2{animation-duration:2.9s}
+#fireG{transform-box:fill-box;transform-origin:center;animation:glowf 1.15s ease-in-out infinite alternate}
+@keyframes glowf{from{transform:scale(.93)}to{transform:scale(1.05)}}
+.firepool ellipse{animation:pool 1.3s ease-in-out infinite alternate}
+@keyframes pool{from{opacity:.7}to{opacity:1}}
+.strand{transform-box:fill-box;transform-origin:50% 0;animation:strand 3.4s ease-in-out infinite}
+@keyframes strand{50%{transform:rotate(-7deg)}}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 5.5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:skewX(-4deg)}50%{transform:skewX(5deg)}}
+.fly{fill:#F6F2A0;animation:fly 7s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(0,0);opacity:.2}25%{opacity:1}50%{transform:translate(8px,-6px);opacity:.3}75%{opacity:1}100%{transform:translate(0,0);opacity:.2}}
+.tailtip{transform-box:fill-box;transform-origin:100% 100%;animation:tailtip 4.2s ease-in-out infinite}
+@keyframes tailtip{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-28deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-14deg)}}
+.earL{transform-box:fill-box;transform-origin:70% 100%;animation:ear 7.5s infinite}
+@keyframes ear{0%,90%,100%{transform:rotate(0)}92%{transform:rotate(-16deg)}94%{transform:rotate(4deg)}96%{transform:rotate(-8deg)}}
+.cathead{transform-box:fill-box;transform-origin:85% 95%;animation:cathead 13s ease-in-out infinite}
+@keyframes cathead{0%,40%,100%{transform:rotate(0)}48%,70%{transform:rotate(-6deg) translateY(-.4px)}78%{transform:rotate(0)}}
+.writing{animation:write 2.4s ease-in-out infinite}
+@keyframes write{0%,100%{transform:translate(0,0)}20%{transform:translate(.6px,-.2px)}40%{transform:translate(1.2px,-.1px)}60%{transform:translate(1.8px,-.35px)}80%{transform:translate(.9px,-.15px)}}
+#armsNote{display:none}
+.scene[data-pose="note"] #armsNote{display:inline}
+.scene[data-pose="note"] #armsMug{display:none}
+#gHead{transform-box:fill-box;transform-origin:40% 95%;transition:transform .9s ease}
+.scene[data-pose="note"] #gHead{transform:rotate(11deg)}
+@media (prefers-reduced-motion:reduce){#fireG,.firepool ellipse,.strand,.swing,.sway,.fly,.tailtip,.earL,.cathead,.writing{animation:none}}

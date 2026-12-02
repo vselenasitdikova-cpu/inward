@@ -127,20 +127,24 @@ function setScene(){
 /* --- езда: разгон, круиз, торможение у стоянки --- */
 var RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 var DW=80,DTB=.9,DTA=4.6,DTD=4.8,DPK=10,DCR=128;
-var DR={st:"parked",t:0,w:0,v0:0,cb:0,far:0,mid:0,near:0,dash:0,wh:0,pitch:0,camp:0,tm:0,raf:0,last:0,fade:1,init:false};
+var DR={cam:1,st:"parked",t:0,w:0,v0:0,cb:0,far:0,mid:0,near:0,dash:0,wh:0,pitch:0,camp:0,tm:0,raf:0,last:0,fade:1,init:false};
+/* камера: на привале приближаемся к костру, в дороге видно весь путь */
+var CAM={x:75,y:65.8,w:216,h:124.2};
+function camT(){var D=DR;return D.st==="parked"?1:(D.st==="stop"&&D.camp<80?1:0)}
+function applyCam(){var sv=ui.svg||(ui.svg=document.querySelector("#scene>svg"));if(!sv)return;var c=sm(Math.max(0,Math.min(1,DR.cam)));sv.setAttribute("viewBox",(CAM.x*c).toFixed(2)+" "+(-40+(CAM.y+40)*c).toFixed(2)+" "+(400-(400-CAM.w)*c).toFixed(2)+" "+(230-(230-CAM.h)*c).toFixed(2))}
 function sm(k){return k*k*(3-2*k)}
 function smInv(y){var lo=0,hi=1,m,i;for(i=0;i<20;i++){m=(lo+hi)/2;if(sm(m)<y)lo=m;else hi=m}return (lo+hi)/2}
 function setSt(s){DR.st=s;var sc=$("scene");if(sc)sc.setAttribute("data-st",s)}
 function driveSync(run){
   var D=DR;
-  if(!D.init){D.init=true;if(run){D.w=DW;D.camp=-900;setSt("cruise");kick();return}}
+  if(!D.init){D.init=true;D.cam=run?0:1;if(run){D.w=DW;D.camp=-900;setSt("cruise");kick();return}}
   if(run){
-    if(D.st==="parked"){setSt("board");D.t=0;D.w=0;D.fade=1;if(RM){setSt("cruise");D.w=DW;D.camp=-900;applyDrive();return}kick()}
+    if(D.st==="parked"){setSt("board");D.t=0;D.w=0;D.fade=1;if(RM){setSt("cruise");D.w=DW;D.camp=-900;D.cam=0;applyDrive();return}kick()}
     else if(D.st==="stop"){setSt("accel");D.t=smInv(Math.min(1,D.w/DW))*DTA;kick()}
   }else{
     if(D.st==="board"){setSt("parked");D.t=0;D.w=0;applyDrive()}
     else if(D.st==="accel"||D.st==="cruise"){
-      if(RM){setSt("parked");D.w=0;D.camp=0;D.pitch=0;D.fade=1;applyDrive();return}
+      if(RM){setSt("parked");D.w=0;D.camp=0;D.pitch=0;D.fade=1;D.cam=1;applyDrive();return}
       setSt("stop");D.t=0;D.v0=D.w;
       var R0=.5*D.v0*DTD;
       if(D.camp<-40||D.camp>R0+260){D.cb=48;D.fade=0}else{D.cb=D.camp-R0;D.fade=1}
@@ -153,7 +157,7 @@ function loop(ts){
   DR.raf=0;
   var dt=DR.last?Math.min(.1,(ts-DR.last)/1000):.016;DR.last=ts;
   stepDrive(dt);applyDrive();
-  if(DR.st!=="parked")DR.raf=requestAnimationFrame(loop);else DR.last=0;
+  if(DR.st!=="parked"||Math.abs(camT()-DR.cam)>.002)DR.raf=requestAnimationFrame(loop);else{DR.cam=camT();applyDrive();DR.last=0}
 }
 function stepDrive(dt){
   var D=DR,w0=D.w,k;
@@ -173,6 +177,7 @@ function stepDrive(dt){
   D.wh+=D.w*1.7/9.5*57.3*dt;
   var acc=(D.w-w0)/Math.max(dt,.001),tg=-Math.max(-1,Math.min(1,acc/26))*1.5;
   D.pitch+=(tg-D.pitch)*Math.min(1,dt*5);
+  D.cam+=(camT()-D.cam)*Math.min(1,dt*1.6);
 }
 function applyDrive(){
   var D=DR,E=ui.el;
@@ -191,6 +196,7 @@ function applyDrive(){
   for(var i=0;i<E.vans.length;i++)E.vans[i].setAttribute("transform","translate("+vx.toFixed(2)+" 107)");
   E.van.setAttribute("transform","translate(0 "+bob.toFixed(2)+") rotate("+D.pitch.toFixed(2)+" 60 46)");
   var ang=(D.wh%360).toFixed(1);for(i=0;i<E.wh.length;i++)E.wh[i].setAttribute("transform","rotate("+ang+")");
+  applyCam();
   E.dust.style.opacity=Math.min(1,vr*1.5+(D.st==="board"?.6:0)).toFixed(2);
 }
 
@@ -216,7 +222,7 @@ function env(){
   sc.style.setProperty("--stars",Math.min(1,d*(cl?1.3:(k==="cloudy"?.5:.12))).toFixed(2));
   sc.style.setProperty("--beam",d>.12?Math.min(.9,d*1.2).toFixed(2):"0");
   sc.style.setProperty("--wglow",(d*.9).toFixed(2));
-  document.getElementById("fireG").style.opacity=(.35+d*.65).toFixed(2);
+  document.getElementById("fireG").style.opacity=(.35+d*.65).toFixed(2);sc.style.setProperty("--fire",(.3+d*.7).toFixed(2));
   document.getElementById("fireG2").style.opacity=(d*.55).toFixed(2);
   ["Cloudy","Rain","Snow","Fog"].forEach(function(n){var on=(n==="Cloudy"&&(k==="cloudy"||k==="rain"||k==="snow"))||(n==="Rain"&&k==="rain")||(n==="Snow"&&k==="snow")||(n==="Fog"&&k==="fog");document.getElementById("wx"+n).classList.toggle("on",on)});
   document.getElementById("parts").style.opacity=(k==="rain"||k==="fog")?.25:1;
@@ -664,6 +670,7 @@ function clock(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);s=s%60;return St
 function hud(){
   var f=focusInfo(),sc=document.getElementById("scene"),run=!!(S.timer&&S.timer.run);
   driveSync(run);
+  sc.setAttribute("data-pose",f&&!run?"note":"mug");
   document.getElementById("hTask").textContent=f?f.name:"Задача не выбрана";
   var tm=document.getElementById("hTimer"),sub=document.getElementById("hSub");
   if(f){tm.hidden=false;tm.textContent=clock(S.timer&&S.timer.id===f.id?timerMs():0);
@@ -726,6 +733,18 @@ document.addEventListener("click",function(ev){
   else if(a==="export"){var x=document.getElementById("exp");x.innerHTML='<textarea rows="4" readonly style="margin-top:8px"></textarea>';var ta=x.firstChild;ta.value=JSON.stringify(S);ta.focus();ta.select()}
 });
 
+/* глоток из кружки: плечо и локоть поворачиваются как суставы */
+var SIP={next:Date.now()+5000,on:false};
+function sipEase(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function sipW(p){if(p<.28)return sipEase(p/.28);if(p<.62)return 1;if(p<.92)return 1-sipEase((p-.62)/.3);return 0}
+function sipStart(){
+  if(SIP.on||RM)return;var sc=$("scene");if(!sc||sc.getAttribute("data-pose")!=="mug"||DR.st!=="parked"||document.visibilityState!=="visible")return;
+  SIP.on=true;var t0=performance.now(),U=$("armU"),F=$("armF"),M=$("mugR"),H=$("gHeadSip");
+  (function fr(ts){var p=Math.min(1,(ts-t0)/3600),w=sipW(p);
+    U.setAttribute("transform","rotate("+(-42*w).toFixed(2)+" 6 -37)");F.setAttribute("transform","rotate("+(-15*w).toFixed(2)+" 19 -19)");
+    M.setAttribute("transform","rotate("+(22*w).toFixed(2)+" 31 -31)");H.setAttribute("transform","rotate("+(-6*w).toFixed(2)+" 12 -44)");
+    if(p<1)requestAnimationFrame(fr);else{SIP.on=false;SIP.next=Date.now()+11000+Math.random()*15000}})(t0);
+}
 var _tick=0;
 function tick(){
   _tick++;
@@ -736,6 +755,7 @@ function tick(){
   }
   if(_tick%20===0){env();if(landV()!==ui.lv){buildScene();setScene()}}
   if(_tick%60===0)autoRit();
+  if(Date.now()>SIP.next)sipStart();
 }
 
 
