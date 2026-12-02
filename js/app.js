@@ -29,36 +29,37 @@ function loadLocal(){try{var r=localStorage.getItem("inward-game");if(r){var o=J
 function merge(o){var f=fresh(),oc=o.cr;for(var k in f)if(o[k]===undefined)o[k]=f[k];if(oc!==CR){o.coins=0;o.coinDay={};o.rest={};o.cr=CR;ui.migrated=true}return o}
 
 function $(id){return document.getElementById(id)}
-var LV_NAMES=["Хвойный склон","Холмы и берёзы","Каньон и мост"];
+var LV_NAMES=["Хвойный склон","Лесное озеро","Горная тайга"];
 function dayN(){var p=today().split("-");return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)}
 function landV(){return Math.floor(dayN()/2)%3}
-function bridgeSVG(x){
-  var X0=x+58,X1=x+262,W=X1-X0,n=5,a=28,p=(W-a*n)/(n+1),top=92,bot=122,spring=118,r=a/2;
-  var d="M"+X0+" "+top+"H"+X1+"V"+bot+"H"+X0+"Z";
-  for(var k=0;k<n;k++){var xl=X0+p+k*(a+p);d+="M"+xl.toFixed(1)+" "+bot+"V"+spring+"A"+r+" "+r+" 0 0 1 "+(xl+a).toFixed(1)+" "+spring+"V"+bot+"Z"}
-  return '<path d="'+d+'" fill="#A9AEA8" fill-rule="evenodd"/><rect x="'+X0+'" y="'+top+'" width="'+W+'" height="2.2" fill="#C6CBC5"/><rect x="'+X0+'" y="'+(top+2.2)+'" width="'+W+'" height="1" fill="#000" opacity=".14"/>';
+/* фон: только лес, горы и озеро */
+function pineRow(x,y,n,step,h,seed){
+  var d="",i,px,hh;
+  for(i=0;i<n;i++){px=x+i*step+((i*37+seed)%7)-3;hh=h*(.7+((i*53+seed)%9)/20);
+    d+="M"+(px-hh*.34).toFixed(1)+" "+y+"L"+px.toFixed(1)+" "+(y-hh).toFixed(1)+"L"+(px+hh*.34).toFixed(1)+" "+y+"Z"}
+  return d;
 }
+function peaks(x,pts,base){var d="M"+x+" "+base;pts.forEach(function(p){d+="L"+(x+p[0])+" "+p[1]});return d+"L"+(x+400)+" "+base+"Z"}
+function snowCaps(x,list){var d="";list.forEach(function(p){var px=x+p[0],py=p[1],w=p[2];d+="M"+px+" "+py+"L"+(px-w)+" "+(py+w*1.3)+"L"+(px-w*.45)+" "+(py+w*1.05)+"L"+px+" "+(py+w*1.45)+"L"+(px+w*.5)+" "+(py+w*1.05)+"L"+(px+w)+" "+(py+w*1.3)+"Z"});return d}
 function farTile(v,x){
   var s="";
   if(v===0){
-    s+='<path d="M'+x+' 150V118L'+(x+40)+' 90L'+(x+70)+' 106L'+(x+120)+' 58L'+(x+162)+' 98L'+(x+205)+' 78L'+(x+250)+' 108L'+(x+300)+' 52L'+(x+346)+' 94L'+(x+400)+' 118V150Z" style="fill:var(--m1)"/>';
-    s+='<path d="M'+(x+120)+' 58L'+(x+162)+' 98L'+(x+132)+' 104ZM'+(x+300)+' 52L'+(x+346)+' 94L'+(x+312)+' 102ZM'+(x+205)+' 78L'+(x+250)+' 108L'+(x+214)+' 106ZM'+(x+40)+' 90L'+(x+70)+' 106L'+(x+50)+' 106Z" fill="#000" opacity=".13"/>';
-    s+='<path d="M'+(x+120)+' 58L'+(x+108)+' 76L'+(x+116)+' 72L'+(x+122)+' 79L'+(x+130)+' 73L'+(x+137)+' 80L'+(x+142)+' 72Z M'+(x+300)+' 52L'+(x+286)+' 74L'+(x+294)+' 69L'+(x+301)+' 77L'+(x+309)+' 70L'+(x+316)+' 78L'+(x+322)+' 70Z M'+(x+205)+' 78L'+(x+196)+' 90L'+(x+202)+' 87L'+(x+207)+' 92L'+(x+214)+' 88Z" fill="#F4F7F5" style="opacity:var(--snow)"/>';
-    s+='<path d="M'+x+' 150V122Q'+(x+60)+' 96 '+(x+130)+' 116T'+(x+260)+' 110T'+(x+400)+' 122V150Z" style="fill:var(--m2)"/>';
+    s+='<path d="'+peaks(x,[[0,118],[40,90],[70,106],[120,58],[162,98],[205,78],[250,108],[300,52],[346,94],[400,118]],150)+'" style="fill:var(--m1)"/>';
+    s+='<path d="M'+(x+120)+' 58L'+(x+162)+' 98L'+(x+132)+' 104ZM'+(x+300)+' 52L'+(x+346)+' 94L'+(x+312)+' 102ZM'+(x+205)+' 78L'+(x+250)+' 108L'+(x+214)+' 106Z" fill="#000" opacity=".12"/>';
+    s+='<path d="'+snowCaps(x,[[120,58,9],[300,52,10],[205,78,6]])+'" fill="#F4F7F5" style="opacity:calc(.35 + var(--snow)*.65)"/>';
+    s+='<path d="M'+x+' 150V122Q'+(x+60)+' 104 '+(x+130)+' 118T'+(x+260)+' 112T'+(x+400)+' 122V150Z" style="fill:var(--m2)"/>';
+    s+='<path d="'+pineRow(x,124,42,9.6,9,3)+'" style="fill:var(--m2)"/><path d="'+pineRow(x+4,127,42,9.6,7,11)+'" fill="#000" opacity=".12"/>';
   }else if(v===1){
-    var h1='M'+x+' 150V112Q'+(x+50)+' 90 '+(x+110)+' 106T'+(x+220)+' 98T'+(x+320)+' 108T'+(x+400)+' 112V150Z';
-    s+='<path d="'+h1+'" style="fill:var(--m1)"/><path d="'+h1+'" fill="#F4F7F5" style="opacity:calc(var(--snow)*.42)"/>';
-    var h2='M'+x+' 150V124Q'+(x+70)+' 104 '+(x+150)+' 120T'+(x+290)+' 114T'+(x+400)+' 124V150Z';
-    s+='<path d="'+h2+'" style="fill:var(--m2)"/>';
-    [[232,113.6],[242,112.6],[253,113.4]].forEach(function(hp,k){var hx=x+hp[0],hy=hp[1];s+='<g fill="#000" opacity=".24"><rect x="'+hx+'" y="'+hy+'" width="6" height="4"/><path d="M'+(hx-.8)+' '+hy+'L'+(hx+3)+' '+(hy-2.6)+'L'+(hx+6.8)+' '+hy+'Z"/></g>'});
+    s+='<path d="M'+x+' 150V108Q'+(x+50)+' 82 '+(x+110)+' 100T'+(x+220)+' 88T'+(x+320)+' 102T'+(x+400)+' 108V150Z" style="fill:var(--m1)"/>';
+    s+='<path d="M'+x+' 150V108Q'+(x+50)+' 82 '+(x+110)+' 100T'+(x+220)+' 88T'+(x+320)+' 102T'+(x+400)+' 108V150Z" fill="#F4F7F5" style="opacity:calc(var(--snow)*.4)"/>';
+    s+='<path d="M'+x+' 150V122Q'+(x+70)+' 108 '+(x+150)+' 118T'+(x+290)+' 114T'+(x+400)+' 122V150Z" style="fill:var(--m2)"/>';
+    s+='<path d="'+pineRow(x,123,50,8,8,5)+'" style="fill:var(--m2)"/>';
   }else{
-    s+='<path d="M'+x+' 150V104L'+(x+16)+' 100V86L'+(x+58)+' 82V92L'+(x+74)+' 96V150Z" style="fill:var(--m1)"/>';
-    s+='<path d="M'+(x+252)+' 150V98L'+(x+262)+' 94V72L'+(x+312)+' 68V84L'+(x+332)+' 88V100L'+(x+352)+' 104V150Z" style="fill:var(--m1)"/>';
-    s+='<path d="M'+(x+16)+' 100V86L'+(x+30)+' 84.6V100ZM'+(x+262)+' 94V72L'+(x+278)+' 70.4V94Z" fill="#fff" opacity=".12"/>';
-    s+='<path d="M'+(x+38)+' 84L'+(x+58)+' 82V92L'+(x+74)+' 96V150H'+(x+46)+'ZM'+(x+296)+' 69L'+(x+312)+' 68V84L'+(x+332)+' 88V100L'+(x+352)+' 104V150H'+(x+300)+'Z" fill="#000" opacity=".1"/>';
-    s+='<path d="M'+(x+16)+' 92H'+(x+58)+'M'+(x+16)+' 97H'+(x+74)+'M'+(x+262)+' 78H'+(x+312)+'M'+(x+262)+' 85H'+(x+310)+'M'+(x+262)+' 92H'+(x+336)+'" stroke="#000" stroke-opacity=".13" stroke-width=".8" fill="none"/>';
-    s+=bridgeSVG(x);
-    s+='<path d="M'+x+' 150V124Q'+(x+80)+' 112 '+(x+170)+' 122T'+(x+300)+' 118T'+(x+400)+' 124V150Z" style="fill:var(--m2)"/>';
+    s+='<path d="'+peaks(x,[[0,110],[28,72],[52,92],[96,44],[140,86],[182,62],[226,96],[268,48],[316,84],[356,64],[400,110]],150)+'" style="fill:var(--m1)"/>';
+    s+='<path d="M'+(x+96)+' 44L'+(x+140)+' 86L'+(x+108)+' 92ZM'+(x+268)+' 48L'+(x+316)+' 84L'+(x+282)+' 92ZM'+(x+28)+' 72L'+(x+52)+' 92L'+(x+36)+' 94Z" fill="#000" opacity=".13"/>';
+    s+='<path d="'+snowCaps(x,[[96,44,11],[268,48,11],[182,62,7],[356,64,7],[28,72,6]])+'" fill="#F4F7F5" style="opacity:calc(.45 + var(--snow)*.55)"/>';
+    s+='<path d="M'+x+' 150V120Q'+(x+80)+' 106 '+(x+170)+' 116T'+(x+300)+' 112T'+(x+400)+' 120V150Z" style="fill:var(--m2)"/>';
+    s+='<path d="'+pineRow(x,121,46,8.8,11,7)+'" style="fill:var(--tree)" opacity=".75"/>';
   }
   return s;
 }
@@ -69,33 +70,27 @@ function midTile(v,x){
     [14,46,84,128,172,214,262,300,352,386].forEach(function(px,j){s+='<use href="#pine" transform="translate('+(x+px)+' '+(139+(j%3)*2)+') scale('+(.72+(j%4)*.11).toFixed(2)+')"/>'});
     [66,196,324].forEach(function(px,j){s+='<use href="#rtree" transform="translate('+(x+px)+' '+(141+j)+') scale('+(.9+j*.07).toFixed(2)+')"/>'});
   }else if(v===1){
-    s+='<path d="M'+x+' 150V130Q'+(x+80)+' 112 '+(x+170)+' 128T'+(x+330)+' 124T'+(x+400)+' 130V150Z" style="fill:var(--hill)"/>';
-    [20,64,106,246,288,342,382].forEach(function(px,j){s+='<use href="#rtree" transform="translate('+(x+px)+' '+(140+(j%3))+') scale('+(.82+(j%4)*.1).toFixed(2)+')"/>'});
-    [44,136,264,318,362].forEach(function(px,j){s+='<use href="#birch" transform="translate('+(x+px)+' '+(141+(j%2)*2)+') scale('+(.85+(j%3)*.1).toFixed(2)+')"/>'});
-    var hx=x+178,hy=135;
-    s+='<g transform="translate('+hx+' '+hy+')"><rect x="0" y="-9" width="17" height="9" fill="#BBA982"/><path d="M-1.6 -9L8.5 -16L18.6 -9Z" fill="#7C4B36"/><rect x="12.4" y="-18" width="2.2" height="5" fill="#6B5A44"/><rect x="2.4" y="-6.4" width="4" height="3.4" style="fill:var(--glow)"/><rect x="10" y="-6.4" width="3.2" height="6.4" fill="#5A4030"/><path d="M-1.6 -9L8.5 -16L18.6 -9Z" fill="#fff" style="opacity:var(--snow)"/></g>';
-    s+='<g transform="translate('+(x+206)+' 140)"><ellipse cx="0" cy="-3.4" rx="5" ry="3.8" fill="#C9A85A"/><path d="M-5 -3.4Q0 -10 5 -3.4Z" fill="#D9BC6C"/></g>';
+    s+='<path d="M'+x+' 150V130Q'+(x+80)+' 114 '+(x+170)+' 128T'+(x+330)+' 124T'+(x+400)+' 130V150Z" style="fill:var(--hill)"/>';
+    s+='<path d="M'+(x+96)+' 141Q'+(x+200)+' 132 '+(x+314)+' 141Q'+(x+200)+' 147 '+(x+96)+' 141Z" style="fill:var(--water)" opacity=".9"/>';
+    s+='<path d="M'+(x+130)+' 139.6h26M'+(x+190)+' 141.4h40M'+(x+250)+' 139.8h24" stroke="#fff" stroke-opacity=".5" stroke-width=".7" class="shim"/>';
+    s+='<path d="'+pineRow(x+150,141,10,12,-6,4)+'" style="fill:var(--tree)" opacity=".25"/>';
+    [20,64,340,382].forEach(function(px,j){s+='<use href="#rtree" transform="translate('+(x+px)+' '+(140+(j%3))+') scale('+(.82+(j%4)*.1).toFixed(2)+')"/>'});
+    [44,80,318,362].forEach(function(px,j){s+='<use href="#birch" transform="translate('+(x+px)+' '+(141+(j%2)*2)+') scale('+(.85+(j%3)*.1).toFixed(2)+')"/>'});
+    [100,112,298,306].forEach(function(px){s+='<path d="M'+(x+px)+' 143v-6M'+(x+px+2)+' 143v-8M'+(x+px+4)+' 143v-5" stroke="#5E6B3A" stroke-width=".9" stroke-linecap="round"/><ellipse cx="'+(x+px+2)+'" cy="'+135+'" rx=".8" ry="1.8" fill="#7A5634"/>'});
   }else{
-    s+='<path d="M'+x+' 150V126Q'+(x+60)+' 100 '+(x+130)+' 122T'+(x+270)+' 116T'+(x+400)+' 126V150Z" style="fill:var(--hill)"/>';
+    s+='<path d="M'+x+' 150V126Q'+(x+60)+' 104 '+(x+130)+' 122T'+(x+270)+' 116T'+(x+400)+' 126V150Z" style="fill:var(--hill)"/>';
     [34,118,210,300,372].forEach(function(px,j){s+='<use href="#rock" transform="translate('+(x+px)+' '+(142+(j%2)*2)+') scale('+(1+(j%3)*.25).toFixed(2)+')"/>'});
-    [16,78,156,236,268,340].forEach(function(px,j){s+='<use href="#pine" transform="translate('+(x+px)+' '+(140+(j%3)*2)+') scale('+(.62+(j%3)*.1).toFixed(2)+')"/>'});
+    [8,26,58,78,140,160,186,236,256,268,330,348].forEach(function(px,j){s+='<use href="#pine" transform="translate('+(x+px)+' '+(140+(j%3)*2)+') scale('+(.6+(j%4)*.12).toFixed(2)+')"/>'});
   }
   return s;
 }
 function nearTile(v,x){
   var s="",j,fx;
-  if(v!==2)[30,110,170,250,330,372].forEach(function(bx,k){s+='<ellipse cx="'+(x+bx)+'" cy="148" rx="'+(6+k%3*2)+'" ry="3.2" style="fill:var(--tree)" opacity=".8"/>'});
-  for(j=0;j<16;j++){fx=x+8+j*25+(j%3)*4;s+='<circle cx="'+fx+'" cy="'+(147+j%2)+'" r="1.4" style="fill:var(--flower);opacity:var(--flowerop)"/><path d="M'+(fx+4)+' 150l1-3 1 3" stroke="#fff" stroke-opacity=".25" fill="none"/>'}
-  if(v===0){for(j=0;j<12;j++){fx=x+12+j*33;s+='<path d="M'+fx+' 150l.8-5 .9 5l1-6 .9 6l.9-4.4 .8 4.4" stroke="var(--tree)" stroke-width=".7" fill="none" opacity=".75"/>'}}
-  if(v===1){
-    s+='<rect x="'+x+'" y="143.2" width="400" height="1.2" fill="#8A6A45" opacity=".9"/><rect x="'+x+'" y="146.6" width="400" height="1.2" fill="#8A6A45" opacity=".9"/>';
-    for(j=0;j<16;j++)s+='<rect x="'+(x+j*25+4)+'" y="140.5" width="1.8" height="11" fill="#7A5C3A"/>';
-  }
-  if(v===2){
-    for(j=0;j<10;j++){var bx2=x+j*40;s+='<path d="M'+(bx2+1)+' 152.4L'+(bx2+4)+' 146.2H'+(bx2+36)+'L'+(bx2+39)+' 152.4Z" fill="#B7BBB4"/><path d="M'+(bx2+4)+' 146.2H'+(bx2+36)+'L'+(bx2+37.4)+' 148.4H'+(bx2+2.6)+'Z" fill="#D2D6CF"/><path d="M'+(bx2+2)+' 150.6H'+(bx2+38)+'" stroke="#000" stroke-opacity=".14" stroke-width=".7"/>'}
-    [70,180,290,360].forEach(function(px,k){s+='<use href="#rock" transform="translate('+(x+px)+' 150) scale('+(.7+k%2*.3)+')"/>'});
-  }
-  [92,296].forEach(function(px){s+='<rect x="'+(x+px)+'" y="124" width="1.8" height="28" fill="#2B3A38"/><rect x="'+(x+px-5)+'" y="124" width="12" height="1.8" fill="#2B3A38"/><circle cx="'+(x+px-4.5)+'" cy="127" r="1.6" style="fill:var(--glow)"/>'});
+  [30,110,170,250,330,372].forEach(function(bx,k){s+='<ellipse cx="'+(x+bx)+'" cy="148" rx="'+(6+k%3*2)+'" ry="3.2" style="fill:var(--tree)" opacity=".8"/>'});
+  for(j=0;j<16;j++){fx=x+8+j*25+(j%3)*4;s+='<circle cx="'+fx+'" cy="'+(147+j%2)+'" r="1.4" style="fill:var(--flower);opacity:var(--flowerop)"/>'}
+  for(j=0;j<12;j++){fx=x+12+j*33;s+='<path d="M'+fx+' 150l.8-5 .9 5l1-6 .9 6l.9-4.4 .8 4.4" stroke="var(--tree)" stroke-width=".7" fill="none" opacity=".75"/>'}
+  if(v===2)[70,180,290,360].forEach(function(px,k){s+='<use href="#rock" transform="translate('+(x+px)+' 150) scale('+(.6+k%2*.25)+')"/>'});
+  if(v===1)[60,240].forEach(function(px){s+='<path d="M'+(x+px)+' 149.6h16l1.4-1.6h-16Z" fill="#6B4A2E"/><ellipse cx="'+(x+px+17)+'" cy="148.8" rx=".9" ry=".9" fill="#C9A27A"/>'});
   return s;
 }
 function buildScene(){
@@ -211,7 +206,7 @@ function darkAt(h){if(h>=21||h<5)return 1;if(h<7)return 1-(h-5)/2;if(h<17)return
 function fireWx(k,d){
   var sc=document.getElementById("scene");sc.setAttribute("data-wx",k);
   var sz={clear:1,cloudy:.95,fog:.9,snow:.78,rain:.5}[k]||1;
-  var fl=document.getElementById("fFlames");if(fl)fl.setAttribute("transform","translate(250 160) scale("+sz+" "+(sz*(k==="rain"?.9:1))+") translate(-250 -160)");
+  var fl=document.getElementById("fFlames");if(fl)fl.style.opacity=(.72+.28*d).toFixed(2);if(fl)fl.setAttribute("transform","translate(250 160) scale("+sz+" "+(sz*(k==="rain"?.9:1))+") translate(-250 -160)");
   var show=function(id,on){var n=document.getElementById(id);if(n)n.setAttribute("display",on?"inline":"none")};
   show("fRain",k==="rain");show("fSnow",k==="snow");show("fSparks",k!=="rain");
   var sm=document.getElementById("fSmoke");if(sm)sm.setAttribute("transform",k==="rain"?"translate(250 140) scale(1.6) translate(-250 -140)":"");
@@ -247,7 +242,8 @@ function env(){
   document.getElementById("hDate").textContent=DF.format(new Date(Date.now()-DAY_SHIFT));
 }
 
-function addCoins(n){addXP(n*5)}
+function addCoins(n){}
+function taskXP(t){return t&&t[4]===1?60:(t&&t[4]===3?25:40)}
 function updCoins(){var L=lvlInfo(S.xp||0),c=document.getElementById("coins");c.innerHTML='<span class="lvchip">'+L.n+'</span><span class="lvtxt"><b>'+e(L.name)+'</b><span class="lvbar"><i style="width:'+Math.round(L.into/L.need*100)+'%"></i></span></span>';c.title=(S.xp||0)+" опыта"}
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(ui.toastT);ui.toastT=setTimeout(function(){t.hidden=true},3600)}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
@@ -259,17 +255,17 @@ function completeTask(id){
   if(S.timer&&S.timer.id===id)stopTimer(true);
   S.done[id]=today();
   t[6].forEach(function(_,i){S.subs[id+":"+i]=1});
-  addCoins(10);
+  addXP(taskXP(t));
   S.log.push({id:id,d:today(),est:estOf(t),act:Math.round((S.spent[id]||0)/60000),l:t[3]});
   if(S.focus===id)S.focus=null;
   if(S.today)S.today.ids=S.today.ids.filter(function(x){return x!==id});
-  toast(rnd(DONE_P)+" +50 опыта");
+  toast(rnd(DONE_P)+" +"+taskXP(t)+" опыта");
   checkAch();setScene();persist();render();
 }
-function uncomplete(id){delete S.done[id];var t=byId(id);t[6].forEach(function(_,i){delete S.subs[id+":"+i]});S.log=S.log.filter(function(l){return l.id!==id});addXP(-50);setScene();persist();render()}
+function uncomplete(id){delete S.done[id];var t=byId(id);t[6].forEach(function(_,i){delete S.subs[id+":"+i]});S.log=S.log.filter(function(l){return l.id!==id});addXP(-taskXP(t));setScene();persist();render()}
 function toggleSub(id,i){
   var k=id+":"+i,t=byId(id);
-  if(S.subs[k]){delete S.subs[k]}else{S.subs[k]=1;addCoins(2)}
+  if(S.subs[k]){delete S.subs[k]}else{S.subs[k]=1;addXP(3)}
   var all=t[6].every(function(_,j){return S.subs[id+":"+j]});
   if(all&&!isDone(t)){completeTask(id);return}
   persist();render();
@@ -297,7 +293,7 @@ function swapPick(id){
 }
 function minDone(id){
   var m=minById(id);if(S.timer&&S.timer.id===id)stopTimer(true);
-  S.minLog.push({id:id,d:today()});addCoins(3);toast(m[3]+" +15 опыта");
+  S.minLog.push({id:id,d:today()});addXP(5);toast(m[3]+" +5 опыта");
   if(S.today){S.today.ids=S.today.ids.filter(function(x){return x!==id});S.today.mdone=(S.today.mdone||[]).concat([id])}
   if(S.focus===id)S.focus=null;
   checkAch();persist();render();
@@ -316,16 +312,15 @@ function stopTimer(silent){
   if(!S.timer)return;var ms=timerMs(),id=S.timer.id;
   S.spent[id]=(S.spent[id]||0)+ms;recSess(id,ms);
   var mins=ms/60000,d=today(),got=Math.floor(mins/10);
-  S.coinDay[d]=S.coinDay[d]||{};var used=S.coinDay[d].time||0,add=Math.max(0,Math.min(got,5-used));
-  if(add){S.coinDay[d].time=used+add;addXP(add*5)}
+  S.coinDay[d]=S.coinDay[d]||{};var used=S.coinDay[d].time||0,add=Math.max(0,Math.min(got,12-used));
+  if(add){S.coinDay[d].time=used+add;addXP(add*4)}
   S.timer=null;
-  if(!silent)toast("Записали "+fmtMin(mins)+(add?" · +"+(add*5)+" опыта":""));
+  if(!silent)toast("Записали "+fmtMin(mins)+(add?" · +"+(add*4)+" опыта":""));
   checkAch();persist();if(!silent)render();
 }
 function restNow(){
   var d=today();S.rest[d]=(S.rest[d]||0)+1;
-  if(S.rest[d]<=3){addCoins(2)}
-  toast(S.rest[d]<=3?"Отдых тоже путь. +10 опыта":"Отдых тоже путь.");persist();render();
+  toast("Перерыв отмечен. Вернёмся к задаче.");persist();render();
 }
 
 function labelChip(t){return '<span class="chip">'+e(t[3])+'</span>'}
@@ -371,7 +366,7 @@ function mini(i){
   h='<svg class="mini" data-s="'+k+'" viewBox="0 0 96 64" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".6" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/></linearGradient><clipPath id="'+c+'"><rect x="5" y="5" width="86" height="54" rx="1.5"/></clipPath></defs>';
   h+='<rect width="96" height="64" rx="2" style="fill:var(--stamp)"/><g clip-path="url(#'+c+')"><rect x="5" y="5" width="86" height="54" fill="url(#'+g+')"/><circle cx="72" cy="19" r="6" style="fill:var(--glow)"/>';
   h+='<path d="M5 40L18 26L26 33L40 17L54 34L64 27L74 36L91 30V59H5Z" style="fill:var(--m1)"/><path d="M40 17L36 24L39 22.5L40.5 25L43 22L45 24Z" fill="#F4F7F5" style="opacity:var(--snow)"/>';
-  if(k===0)h+='<g fill="#8F9893"><rect x="8" y="34" width="9" height="16"/><rect x="18" y="29" width="8" height="21"/><rect x="27" y="37" width="10" height="13"/></g><g style="fill:var(--glow)" opacity=".8"><rect x="10" y="37" width="2" height="2"/><rect x="13.5" y="41" width="2" height="2"/><rect x="20" y="33" width="2" height="2"/><rect x="22.6" y="38" width="2" height="2"/><rect x="30" y="41" width="2" height="2"/></g>';
+  if(k===0)h+='<path d="M8 50L13 36L18 50ZM16 50L22 31L28 50ZM26 50L31 39L36 50Z" style="fill:var(--tree)"/><path d="M22 31L28 50H22Z" fill="#000" opacity=".15"/>';
   h+='<path d="M5 46Q22 38 42 45T91 43V59H5Z" style="fill:var(--hill)"/>';
   if(k===1)h+='<ellipse cx="46" cy="51" rx="30" ry="5.4" style="fill:var(--water)"/><path d="M30 51h12M50 53h10" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/><path d="M18 52v-7M21 52v-5M74 52v-6M77 52v-8" stroke="#6E8A68" stroke-width="1.2"/>';
   if(k===2)h+='<rect x="56" y="38" width="11" height="7.5" fill="#9A7A52"/><path d="M54.4 38L61.5 32L68.6 38Z" fill="#6B4A36"/><path d="M54.4 38L61.5 32L68.6 38Z" fill="#fff" style="opacity:var(--snow)"/><rect x="60" y="40.4" width="3" height="5" fill="#3E2A1C"/><path d="M65 32q1.6-3 0-6" stroke="#fff" stroke-opacity=".7" fill="none"/>';
@@ -667,7 +662,7 @@ function viewDiary(){
   h+='<div class="tr-head pg"><div><h2>Дневник пути</h2><p>'+e(wins?"Мы идём. Неделя уже не пустая.":"Пока тихо. Сюда можно записать самое первое наблюдение.")+'</p></div>'+spiralSVG().replace('<svg ','<svg class="glyph" ')+'</div>';
   h+='<div class="row small"><span class="chip">за неделю: '+wins+' шагов</span><span class="chip">действие по продукту на неделе: '+(wp?'есть':'пока нет')+'</span><span class="chip">в делах: '+fmtMin(tot)+'</span><span class="chip">задач закрыто: '+(doneCount()+S.minLog.length)+'</span></div>';
   h+=reviewsCard();
-  h+='<div class="card stack postcard"><div class="pchead"><div class="pctitle">POST CARD<small>запись с привала · '+e(shortDay(today()))+'</small></div><span class="pcstamp"><img src="img/fern.webp" alt=""></span></div><textarea id="note" rows="3" placeholder="Что заметили сегодня: ткань, свет, ощущение"></textarea><div class="row"><button class="btn" data-a="note">Сохранить запись</button></div>';
+  h+='<div class="card stack"><h3>Запись в дневник</h3><textarea id="note" rows="3" placeholder="Что заметили сегодня: ткань, свет, ощущение"></textarea><div class="row"><button class="btn" data-a="note">Сохранить запись</button></div>';
   S.diary.slice().reverse().slice(0,8).forEach(function(n){h+='<div class="entry"><time>'+e(n.d)+'</time>'+e(n.t)+'</div>'});
   h+='</div>';
   h+='<div class="card dark"><h3 style="margin-bottom:6px">Если станет трудно</h3>';
@@ -747,7 +742,7 @@ document.addEventListener("click",function(ev){
   else if(a==="fin"){completeTask(id)}
   else if(a==="mdone"){minDone(id)}
   else if(a==="rest")restNow();
-  else if(a==="note"){var el=document.getElementById("note"),v=el.value.trim();if(v){S.diary.push({d:today(),t:v});addCoins(1);toast("Запись сохранена. +5 опыта");checkAch();persist();render()}}
+  else if(a==="note"){var el=document.getElementById("note"),v=el.value.trim();if(v){S.diary.push({d:today(),t:v});addXP(2);toast("Запись сохранена.");checkAch();persist();render()}}
   else if(a==="export"){var x=document.getElementById("exp");x.innerHTML='<textarea rows="4" readonly style="margin-top:8px"></textarea>';var ta=x.firstChild;ta.value=JSON.stringify(S);ta.focus();ta.select()}
 });
 
@@ -770,6 +765,32 @@ function sipStart(){
     M.setAttribute("transform","rotate("+(22*w).toFixed(2)+" 31 -31)");H.setAttribute("transform","rotate("+(-6*w).toFixed(2)+" 12 -44)");
     if(p<1)requestAnimationFrame(fr);else{SIP.on=false;SIP.next=Date.now()+11000+Math.random()*15000}})(t0);
 }
+/* живая сцена: голова, рука с кружкой, дыхание; у кота голова и хвост */
+var RIG={raf:0,last:0,sipOn:false,sipStart:0,sipNext:Date.now()+6000};
+function rset(id,v){var n=document.getElementById(id);if(n)n.setAttribute("transform",v)}
+function rigLoop(ts){
+  RIG.raf=0;if(document.visibilityState!=="visible"||RM)return;
+  if(ts-RIG.last>=33){RIG.last=ts;
+    var sc=$("scene"),t=ts/1000,pose=sc.getAttribute("data-pose"),cat=sc.getAttribute("data-cat"),wet=sc.getAttribute("data-wx")==="rain";
+    if(pose==="mug"){
+      var s=0;
+      if(!RIG.sipOn&&Date.now()>RIG.sipNext){RIG.sipOn=true;RIG.sipStart=ts}
+      if(RIG.sipOn){var p=(ts-RIG.sipStart)/3600;s=sipW(Math.min(1,p));if(p>=1){RIG.sipOn=false;RIG.sipNext=Date.now()+(wet?7000:12000)+Math.random()*12000}}
+      var look=Math.sin(t*.55)*1.8+Math.sin(t*.23)*1.3+(wet?Math.sin(t*3.1)*.35:0);
+      rset("rHead","rotate("+(look*(1-s)-5*s).toFixed(2)+" 68 62)");
+      rset("rArm","rotate("+(-14*s+Math.sin(t*.8)*.7).toFixed(2)+" 96 102)");
+      rset("rGirl","translate(0 225) scale(1 "+(1+Math.sin(t*1.45)*.007).toFixed(4)+") translate(0 -225)");
+    }
+    if(cat==="front"){
+      var curious=Math.max(0,Math.sin(t*.19)-.6)/.4;
+      rset("rCatHead","rotate("+(Math.sin(t*.7)*2.4+curious*7).toFixed(2)+" 50 48)");
+      rset("rCatTail","rotate("+(Math.sin(t*(wet?3.2:1.9))*9).toFixed(2)+" 85 134)");
+      rset("rCat","translate(0 146) scale(1 "+(1+Math.sin(t*1.7)*.009).toFixed(4)+") translate(0 -146)");
+    }
+  }
+  RIG.raf=requestAnimationFrame(rigLoop);
+}
+function rigStart(){if(!RIG.raf&&!RM)RIG.raf=requestAnimationFrame(rigLoop)}
 var _tick=0;
 function tick(){
   _tick++;
@@ -780,7 +801,7 @@ function tick(){
   }
   if(_tick%20===0){env();if(landV()!==ui.lv){buildScene();setScene()}}
   if(_tick%60===0)autoRit();
-  catTick();
+  catTick();rigStart();
 }
 
 
@@ -804,9 +825,9 @@ function dayRec(d){S.days[d]=S.days[d]||{};return S.days[d]}
 function isCustom(t){return !!(t&&t[8])}
 
 /* ---------- опыт и уровни ---------- */
-var LEVELS=["Путница","Собирательница","Искательница тканей","Знаток фактур","Хранительница костра","Проводница","Мастерица","Голос сообщества","Наставница пути","Хранительница истоков"];
-function lvlNeed(n){return 200+100*(n-1)}
-function lvlInfo(xp){var n=1,acc=0;while(xp>=acc+lvlNeed(n)){acc+=lvlNeed(n);n++}return {n:n,name:LEVELS[Math.min(n,LEVELS.length)-1]+(n>LEVELS.length?" "+(n-LEVELS.length+1):""),into:xp-acc,need:lvlNeed(n)}}
+var LEVELS=["Путница","Собирательница","Искательница тканей","Знаток фактур","Хранительница костра","Проводница","Мастерица","Голос сообщества","Наставница пути","Хранительница истоков"],MAXLV=30,RIM=["I","II","III"];
+function lvlNeed(n){return 100+30*(n-1)}
+function lvlInfo(xp){var n=1,acc=0;while(n<MAXLV&&xp>=acc+lvlNeed(n)){acc+=lvlNeed(n);n++}var name=LEVELS[Math.floor((n-1)/3)]+" "+RIM[(n-1)%3];if(n>=MAXLV)return {n:n,name:name,into:lvlNeed(n),need:lvlNeed(n),max:true};return {n:n,name:name,into:xp-acc,need:lvlNeed(n)}}
 function addXP(n,why){
   if(!n)return;
   var before=lvlInfo(S.xp||0).n;
@@ -849,72 +870,49 @@ function sundayReview(){return Object.keys(S.reviews.w).some(function(k){var r=S
 /* Награды: [id, категория, название, описание, цель, функция значения, скрытая]
    Категории: path — этапы, task — задачи, focus — время, learn — учёба,
    init — инициатива, rhythm — регулярность, mind — рефлексия, care — забота */
-var ACAT={path:"Этапы пути",task:"Задачи",focus:"Время и фокус",learn:"Учёба",init:"Инициатива",rhythm:"Регулярность",mind:"Рефлексия",care:"Забота о себе",secret:"Скрытые"};
+var ACAT={path:"Этапы пути",result:"Результаты по продукту",task:"Задачи",focus:"Часы работы",learn:"Учёба",rhythm:"Регулярность",mind:"Итоги"};
+function tdone(id){return S.done[id]?1:0}
 var ACH=[
- ["st0","path","Выезд из города","Закончен этап «Подготовка»",1,function(){return stageDone(0)}],
- ["st1","path","Оазис найден","Закончен этап «Цеха»",1,function(){return stageDone(1)}],
- ["st2","path","Образец в руках","Закончен этап «Образец»",1,function(){return stageDone(2)}],
- ["st3","path","Голос сообщества","Закончен этап «Проверка спроса»",1,function(){return stageDone(3)}],
- ["st4","path","Весенняя долина","Закончен этап «Запуск»",1,function(){return stageDone(4)}],
- ["st5","path","Летний перевал","Закончен «Разбор» и принято решение о втором запуске",1,function(){return stageDone(5)}],
- ["t1","task","Первый шаг","Первая выполненная задача или шаг дня",1,function(){return doneTasks().length+S.minLog.length}],
- ["t5","task","Пять шагов","Пять завершённых задач или шагов",5,function(){return doneTasks().length+S.minLog.length}],
- ["t10","task","Десятка","Десять задач из плана",10,function(){return doneTasks().length}],
- ["t25","task","Четверть пути","25 задач из плана",25,function(){return doneTasks().length}],
- ["t50","task","Всё по плану","50 задач из плана",50,function(){return doneTasks().length}],
- ["tp1","task","Камень с дороги","Закрыта задача, которая блокирует путь",1,function(){return p1Done()}],
- ["tp10","task","Расчищенная дорога","Закрыто 10 блокирующих задач",10,function(){return p1Done()}],
- ["tfast","task","Точная оценка","Задача сделана быстрее или ровно в оценку",1,function(){return fasterCount()}],
- ["t3d","task","Хороший день","Три дела за один день",3,function(){return bestDay()}],
- ["tcech","task","Руки в ткани","Первая задача по цеху",1,function(){return catDone("цех")}],
- ["tmoney","task","Цифры дружат","Первая задача про деньги",1,function(){return catDone("деньги")}],
- ["tcomm","task","Нас слышно","Первая задача для сообщества",1,function(){return catDone("сообщество")}],
- ["tsale","task","Первая витрина","Первая задача по продажам",1,function(){return catDone("продажи")}],
- ["f1","focus","Первый подход","Первый подход с таймером",1,function(){return (S.sess||[]).length}],
- ["f60","focus","Час в пути","Час работы с таймером",60,function(){return Math.floor(totalSpentMin())}],
- ["f300","focus","Пять часов","Пять часов работы с таймером",300,function(){return Math.floor(totalSpentMin())}],
- ["f600","focus","Десять часов","Десять часов работы с таймером",600,function(){return Math.floor(totalSpentMin())}],
- ["f1500","focus","Двадцать пять часов","25 часов работы над брендом",1500,function(){return Math.floor(totalSpentMin())}],
- ["f3000","focus","Пятьдесят часов","50 часов. Это уже ремесло",3000,function(){return Math.floor(totalSpentMin())}],
- ["fdeep","focus","Погружение","Один подход без перерыва 50 минут и больше",50,function(){return Math.floor(sessMax())}],
- ["fearly","focus","Утренний свет","Подход с таймером до 11 утра",1,function(){return sessAt(function(h){return h>=5&&h<11})?1:0}],
- ["l1","learn","Первая страница","Изучен первый материал из списка",1,function(){return matsDone()}],
- ["l3","learn","Любопытство","Изучено три материала",3,function(){return matsDone()}],
- ["l10","learn","Своя библиотека","Изучено десять материалов",10,function(){return matsDone()}],
- ["lbook","learn","Книжная полка","Прочитана первая книга из списка",1,function(){return matsDone("книга")}],
- ["lnote","learn","Конспект","Первая заметка к материалу",1,function(){return matsNoted()}],
- ["lnote5","learn","Записная книжка","Заметки к пяти материалам",5,function(){return matsNoted()}],
- ["lstage","learn","Подготовлена","Изучены все материалы одного этапа",1,function(){for(var i=0;i<6;i++)if(stageMatsDone(i))return 1;return 0}],
- ["i1","init","Своя тропа","Добавлена своя задача вне плана",1,function(){return S.custom.length}],
- ["i1d","init","Сама решила, сама сделала","Выполнена своя задача",1,function(){return customDone()}],
- ["i5d","init","Инициатива","Выполнено пять своих задач",5,function(){return customDone()}],
- ["iidea","init","Искра","Пять записей в дневнике с идеями и наблюдениями",5,function(){return S.diary.length}],
- ["r3","rhythm","Три дня на связи","Три дня подряд отмечаешься в приложении",3,function(){return bestStreak(onlineSet())}],
- ["r7","rhythm","Неделя на связи","Семь дней подряд на связи",7,function(){return bestStreak(onlineSet())}],
- ["r14","rhythm","Две недели","14 дней подряд на связи",14,function(){return bestStreak(onlineSet())}],
- ["r30","rhythm","Месяц на связи","30 дней подряд на связи",30,function(){return bestStreak(onlineSet())}],
- ["r100","rhythm","Сто дней","100 дней подряд на связи",100,function(){return bestStreak(onlineSet())}],
- ["ra7","rhythm","Неделя в деле","Семь разных дней, когда было хотя бы одно дело",7,function(){return Object.keys(actionDaySet()).length}],
- ["ra30","rhythm","Тридцать дней в деле","30 разных дней с делом",30,function(){return Object.keys(actionDaySet()).length}],
- ["ra5row","rhythm","Пять дней подряд","Пять дней подряд с делом",5,function(){return bestStreak(actionDaySet())}],
- ["m1","mind","Вечер у костра","Первый итог дня",1,function(){return evenings()}],
- ["m7","mind","Семь вечеров","Семь итогов дня",7,function(){return evenings()}],
- ["m30","mind","Тридцать вечеров","30 итогов дня",30,function(){return evenings()}],
- ["mw1","mind","Воскресный взгляд","Первый итог недели",1,function(){return Object.keys(S.reviews.w).length}],
- ["mw4","mind","Четыре недели","Четыре итога недели",4,function(){return Object.keys(S.reviews.w).length}],
- ["mm1","mind","Большой разбор","Первый итог месяца",1,function(){return Object.keys(S.reviews.m).length}],
- ["mm3","mind","Сезон осмыслен","Три итога месяца",3,function(){return Object.keys(S.reviews.m).length}],
- ["md1","mind","Привал","Первая запись в дневнике",1,function(){return S.diary.length}],
- ["c3","care","Тихий день тоже день","Три дня с маленькими шагами",3,function(){return minDays()}],
- ["cno","care","Честный ответ","Сказала «сегодня без бренда», и это нормально",1,function(){return noDays()}],
- ["crest","care","Умею отдыхать","Десять привалов",10,function(){return restTotal()}],
- ["s1","secret","С возвращением","Вернулась после паузы в пять дней и больше",1,function(){return comeback()},1],
- ["s2","secret","Полночь у костра","Подход с таймером после полуночи",1,function(){return sessAt(function(h){return h<4})?1:0},1],
- ["s3","secret","Воскресный философ","Итог недели подведён в воскресенье",1,function(){return sundayReview()},1],
- ["s4","secret","Пятый уровень","Достигнут пятый уровень",5,function(){return lvlInfo(S.xp||0).n},1]
+ ["st0","path","Выезд из леса","Закончен этап «Подготовка»",1,function(){return stageDone(0)}],
+ ["st1","path","Цеха пройдены","Закончен этап «Цеха»",1,function(){return stageDone(1)}],
+ ["st2","path","Образец готов","Закончен этап «Образец»",1,function(){return stageDone(2)}],
+ ["st3","path","Спрос проверен","Закончен этап «Проверка спроса»",1,function(){return stageDone(3)}],
+ ["st4","path","Запуск","Закончен этап «Запуск»",1,function(){return stageDone(4)}],
+ ["st5","path","Второй круг","Закончен «Разбор» и принято решение о втором запуске",1,function(){return stageDone(5)}],
+ ["r_b4","result","Первый цех","Визит в первый цех",1,function(){return tdone("b4")}],
+ ["r_b7","result","Цены на руках","Цены цехов внесены в таблицу",1,function(){return tdone("b7")}],
+ ["r_b11","result","Голос аудитории","Поговорила с 5–8 людьми из аудитории",1,function(){return tdone("b11")}],
+ ["r_c1","result","Цех и ткань выбраны","Выбраны цех и ткань",1,function(){return tdone("c1")}],
+ ["r_c4","result","Образец в руках","Получен образец с печатью и вышивкой",1,function(){return tdone("c4")}],
+ ["r_c5","result","Образец выдержал","Три стирки, примерка, фото",1,function(){return tdone("c5")}],
+ ["r_c7","result","Цена посчитана","Себестоимость и цена по фактам",1,function(){return tdone("c7")}],
+ ["r_d5","result","Предзаказ открыт","Открыт список ожидания и предзаказ",1,function(){return tdone("d5")}],
+ ["r_d7","result","Порог взят","Набран порог предзаказа",1,function(){return tdone("d7")}],
+ ["r_e4","result","Первый дроп","Дроп с датой, заказы приняты",1,function(){return tdone("e4")}],
+ ["r_f1","result","Цифры по факту","Посчитаны маржа и ключевые цифры",1,function(){return tdone("f1")}],
+ ["t10","task","Десять задач","10 задач из плана",10,function(){return doneTasks().length}],
+ ["t25","task","25 задач","25 задач из плана",25,function(){return doneTasks().length}],
+ ["t40","task","Почти весь план","40 задач из плана",40,function(){return doneTasks().length}],
+ ["tp10","task","Блокеры сняты","10 блокирующих задач",10,function(){return p1Done()}],
+ ["i5d","task","Своя инициатива","5 своих задач выполнено",5,function(){return customDone()}],
+ ["f600","focus","10 часов","10 часов работы с таймером",600,function(){return Math.floor(totalSpentMin())}],
+ ["f1500","focus","25 часов","25 часов работы с таймером",1500,function(){return Math.floor(totalSpentMin())}],
+ ["f3000","focus","50 часов","50 часов работы с таймером",3000,function(){return Math.floor(totalSpentMin())}],
+ ["f6000","focus","100 часов","100 часов работы с таймером",6000,function(){return Math.floor(totalSpentMin())}],
+ ["fdeep","focus","Глубокий подход","Один подход без перерыва 90 минут",90,function(){return Math.floor(sessMax())}],
+ ["l5","learn","Пять материалов","Изучено 5 материалов из списка",5,function(){return matsDone()}],
+ ["lstage","learn","Этап изучен","Изучены все материалы одного этапа",1,function(){for(var i=0;i<6;i++)if(stageMatsDone(i))return 1;return 0}],
+ ["lbook","learn","Две книги","Прочитаны 2 книги из списка",2,function(){return matsDone("книга")}],
+ ["ra5","rhythm","Пять дней подряд","5 дней подряд с делом по бренду",5,function(){return bestStreak(actionDaySet())}],
+ ["ra10","rhythm","Десять дней подряд","10 дней подряд с делом по бренду",10,function(){return bestStreak(actionDaySet())}],
+ ["ra30","rhythm","Месяц в деле","30 разных дней с делом по бренду",30,function(){return Object.keys(actionDaySet()).length}],
+ ["ra60","rhythm","Два месяца в деле","60 разных дней с делом по бренду",60,function(){return Object.keys(actionDaySet()).length}],
+ ["mw4","mind","Четыре недели","4 итога недели",4,function(){return Object.keys(S.reviews.w).length}],
+ ["mw12","mind","Квартал под контролем","12 итогов недели",12,function(){return Object.keys(S.reviews.w).length}],
+ ["mm3","mind","Три больших разбора","3 итога месяца",3,function(){return Object.keys(S.reviews.m).length}]
 ];
 var ACH_XP={1:40};
-function achXP(a){return a[4]>=30?150:a[4]>=10?100:a[4]>=3?70:50}
+function achXP(a){return a[1]==="path"?300:a[1]==="result"?200:a[4]>=30?150:100}
 function achVal(a){try{return a[5]()||0}catch(x){return 0}}
 var OLD_ACH={"Первый шаг":"t1","Пять шагов":"t5","Час в пути":"f60","Тихий день тоже день":"c3","Привал":"md1","Выезд из города":"st0","Оазис найден":"st1","Образец в руках":"st2","Голос сообщества":"st3","Весенняя долина":"st4"};
 function checkAch(){
@@ -947,6 +945,7 @@ var ICONS={
  init:'<path d="M20 8l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="none" stroke-width="2"/>',
  rhythm:'<path d="M9 22h5l3-8 5 15 3-7h6" fill="none" stroke-width="2.2"/>',
  mind:'<path d="M14 29c-4-1-5-6-2-9 0-5 5-8 9-6 4-2 9 1 8 6 3 3 1 8-3 9Z" fill="none" stroke-width="2"/><path d="M20 15v14" stroke-width="1.6"/>',
+ result:'<path d="M12 28l8-16 8 16M15 22h10" fill="none" stroke-width="2.2"/>',
  care:'<path d="M20 29s-9-5.5-9-11.5a5 5 0 0 1 9-3 5 5 0 0 1 9 3C29 23.5 20 29 20 29Z" fill="none" stroke-width="2.2"/>',
  secret:'<path d="M15 16a5 5 0 0 1 10 0c0 4-5 4-5 8M20 28.5v.5" fill="none" stroke-width="2.4"/>'
 };
@@ -967,9 +966,9 @@ function smallMedal(a,on,prog){
 function dw(n,a,b,c){var m=n%100,k=n%10;return (m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c}
 function viewAwards(){
   var L=lvlInfo(S.xp||0),on=onlineSet(),act=actionDaySet(),got=ACH.filter(function(a){return S.ach[a[0]]}).length;
-  var h='<div class="stack awards"><div class="card lvlcard"><div class="lvlmedal">'+bigMedal(L.n,"lvl")+'</div><div class="grow"><div class="ccap">Уровень '+L.n+'</div><h2>'+e(L.name)+'</h2><div class="bar" style="margin:8px 0 4px"><i style="width:'+Math.round(L.into/L.need*100)+'%"></i></div><div class="small muted">'+L.into+' из '+L.need+' опыта до следующего уровня · всего '+(S.xp||0)+'</div></div></div>';
+  var h='<div class="stack awards"><div class="card lvlcard"><div class="lvlmedal">'+bigMedal(L.n,"lvl")+'</div><div class="grow"><div class="ccap">Уровень '+L.n+'</div><h2>'+e(L.name)+'</h2><div class="bar" style="margin:8px 0 4px"><i style="width:'+Math.round(L.into/L.need*100)+'%"></i></div><div class="small muted">'+L.into+' из '+L.need+' опыта до следующего уровня · всего '+(S.xp||0)+(L.max?' · максимальный уровень':'')+'</div></div></div>';
   h+='<div class="statgrid"><div class="stat"><b>'+streakFrom(on)+'</b><span>'+dw(streakFrom(on),'день','дня','дней')+' подряд на связи</span></div><div class="stat"><b>'+bestStreak(on)+'</b><span>лучшая серия, '+dw(bestStreak(on),'день','дня','дней')+'</span></div><div class="stat"><b>'+Object.keys(act).length+'</b><span>'+dw(Object.keys(act).length,'день','дня','дней')+' с делом</span></div><div class="stat"><b>'+got+' / '+ACH.length+'</b><span>наград</span></div></div>';
-  h+='<div class="foot">Опыт даётся за всё: задачи и шаги, время с таймером, изученные материалы, свои задачи, утренние ответы и итоги. Даже ответ «сегодня без бренда» сохраняет серию: важно оставаться на связи.</div>';
+  h+='<div class="foot">Опыт даётся за результат: задача из плана — 25–60 (блокирующие дороже), каждые 10 минут с таймером — 4 (до 2 часов в день), материал — 30, итог недели — 50, месяца — 150. Награды — только за настоящие шаги к запуску. Максимум — 30 уровень.</div>';
   Object.keys(ACAT).forEach(function(c){
     var list=ACH.filter(function(a){return a[1]===c});if(!list.length)return;
     var n=list.filter(function(a){return S.ach[a[0]]}).length;
@@ -984,7 +983,7 @@ function viewAwards(){
 }
 
 /* ---------- план на день ---------- */
-var TIMES=[{m:0,t:"Сегодня без бренда",d:"Работа, усталость, другие дела. Это честный ответ, серия сохранится."},{m:15,t:"10–15 минут",d:"Один маленький шаг."},{m:30,t:"Около получаса",d:"Одна задача или её часть."},{m:60,t:"Около часа",d:"Одна-две задачи."},{m:120,t:"Два часа и больше",d:"Можно взять что-то крупное."}];
+var TIMES=[{m:0,t:"Сегодня без бренда",d:"Если это усталость — честно. Если лень — выбери хотя бы 15 минут."},{m:15,t:"10–15 минут",d:"Один маленький шаг."},{m:30,t:"Около получаса",d:"Одна задача или её часть."},{m:60,t:"Около часа",d:"Одна-две задачи."},{m:120,t:"Два часа и больше",d:"Можно взять что-то крупное."}];
 function remainMin(t){return Math.max(10,estOf(t)-Math.round((S.spent[t[1]]||0)/60000))}
 function candTasks(){
   var cs=curStage();
@@ -1018,9 +1017,9 @@ function commitDay(){
   var r=ui.rit,d=today(),day=dayRec(d),first=!day.at;
   day.at=Date.now();day.mood=r.mood;day.time=r.time;day.ids=r.ids.slice();
   S.today={d:d,k:r.mood,ids:r.ids.slice(),q:rnd(QUOTES),mdone:(S.today&&S.today.d===d?S.today.mdone:[])||[]};
-  if(first)addXP(15);
+  if(first)addXP(5);
   closeRit();checkAch();persist();render();
-  toast(r.time===0?"Записали: сегодня отдыхаем от бренда. Серия на месте.":"План на сегодня готов. +15 опыта за утро.");
+  toast(r.time===0?"Записали: сегодня отдыхаем от бренда. Серия на месте.":"План на сегодня готов.");
 }
 
 /* ---------- итоги ---------- */
@@ -1084,19 +1083,19 @@ function ritMorning(r){
     return h+'</div><div class="row" style="margin-top:14px"><button class="btn link" data-b="ystep">Пропустить</button></div>';
   }
   if(r.step==="mood"){
-    h+=dots(3,0)+'<div class="ccap">'+e(DF.format(new Date(Date.now()-DAY_SHIFT)))+'</div><h2>'+e(greet())+' Какой сегодня настрой?</h2><p class="lead">От ответа зависит, сколько шагов выпадет на день. Тихий день тоже часть пути.</p><div class="moods">';
-    MOODS.forEach(function(m){h+='<button class="mood" data-b="rmood" data-k="'+m.k+'">'+headImg(m.k)+'<b>'+e(m.t)+'</b><span class="small muted">'+e(m.d)+'</span></button>'});
+    h+=dots(3,0)+'<div class="ccap">'+e(DF.format(new Date(Date.now()-DAY_SHIFT)))+'</div><h2>'+e(greet())+' Какой сегодня настрой?</h2><p class="lead">От ответа зависит, сколько задач будет на сегодня.</p><div class="moods">';
+    MOODS.forEach(function(m){h+='<button class="mood" data-b="rmood" data-k="'+m.k+'">'+glyph(m.k)+'<b>'+e(m.t)+'</b><span class="small muted">'+e(m.d)+'</span></button>'});
     return h+'</div>';
   }
   if(r.step==="time"){
-    h+=dots(3,1)+'<div class="ccap">'+e(MOODS[r.mood].t)+'</div><h2>Сколько времени есть на бренд сегодня?</h2><p class="lead">С двумя работами это честный вопрос. Любой ответ подходит.</p><div class="stack" style="gap:8px">';
+    h+=dots(3,1)+'<div class="ccap">'+e(MOODS[r.mood].t)+'</div><h2>Сколько времени есть на бренд сегодня?</h2><p class="lead">Сколько реально есть, а не сколько хотелось бы.</p><div class="stack" style="gap:8px">';
     TIMES.forEach(function(t){h+='<button class="mood wide" data-b="rtime" data-m="'+t.m+'"><b>'+e(t.t)+'</b><span class="small muted">'+e(t.d)+'</span></button>'});
     return h+'</div><div class="row" style="margin-top:12px"><button class="btn link" data-b="rback" data-s="mood">Назад</button></div>';
   }
   if(r.step==="tasks"){
     h+=dots(3,2);
     if(r.time===0){
-      h+='<div class="ccap">Сегодня без бренда</div><h2>Хорошо, что сказала честно</h2><p class="lead">Серия «на связи» сохранится. Если вдруг появятся пара минут, вот один крошечный шаг. Он необязателен.</p>';
+      h+='<div class="ccap">Сегодня без бренда</div><h2>Записали: сегодня без бренда</h2><p class="lead">Один такой день — нормально. Два подряд — уже сдвиг сроков. Если появится 10 минут, вот самый маленький шаг.</p>';
       if(r.ids.length)h+=r.ids.map(ritTask).join("");
       return h+'<div class="row" style="margin-top:14px"><button class="btn" data-b="rgo">Договорились</button>'+(r.ids.length?'':'<button class="btn ghost" data-b="ronemin">Дать один шаг</button>')+'</div>';
     }
@@ -1213,19 +1212,33 @@ function claudeCard(){
   if(!m)return "";
   return '<div class="card claude"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="ccap">От Claude · '+e(m.date||"")+'</div><button class="btn link" data-b="msgok" data-id="'+e(m.id)+'">Прочитано</button></div><div class="ctext">'+e(m.text).replace(/\n/g,"<br>")+'</div></div>';
 }
+/* срок и пинки */
+var LAUNCH="2027-03-01";
+function weeksLeft(){return Math.max(0,Math.ceil((d2n(LAUNCH)-d2n(today()))/7))}
+function idleDays(){var set=actionDaySet(),d=addD(today(),-1),n=0;if(set[today()])return 0;while(!set[d]&&n<60){n++;d=addD(d,-1)}return n}
+function noBrandRun(){var d=today(),n=0;while(S.days[d]&&S.days[d].time===0){n++;d=addD(d,-1)}return n}
+function nudgeCard(){
+  var idle=idleDays(),nb=noBrandRun(),w=weeksLeft(),cs=curStage(),msg="";
+  if(nb>=3)msg="Третий день подряд «без бренда». Если это выгорание — напиши об этом в вечернем итоге, пересоберём план. Если нет — 15 минут сегодня, прямо сейчас.";
+  else if(idle>=3)msg=idle+" "+dw(idle,"день","дня","дней")+" без единого дела по бренду. До запуска "+w+" "+dw(w,"неделя","недели","недель")+". Сегодня — одна задача из плана, не «маленький шаг».";
+  else if(idle===2)msg="Два дня без дела по бренду. Не копим: одна задача сегодня.";
+  if(!msg)return "";
+  return '<div class="card nudge"><h3>Пинок</h3><div class="small">'+e(msg)+'</div><div class="small muted" style="margin-top:6px">Сейчас этап «'+e(STAGES[cs].n)+'»: сделано '+stageProg(cs).n+' из '+stageProg(cs).all+'.</div></div>';
+}
 function viewToday(){
   var d=today(),day=S.days[d],td=S.today&&S.today.d===d?S.today:null,h='<div class="stack">',hr=nowH();
   h+=claudeCard();
+  h+=nudgeCard();
   var wk=dueWeek(),mk=dueMonth();
   if(mk)h+='<div class="card dark row"><div class="grow"><h3>Итог месяца: '+e(monthName(mk))+'</h3><div class="small muted">Самый важный разбор. Где мы, что меняем, куда идём.</div></div><button class="btn ghost" data-b="openm" data-k="'+mk+'">Начать</button></div>';
   if(wk)h+='<div class="card dark row"><div class="grow"><h3>Итог недели</h3><div class="small muted">Цифры недели и пара честных строк, 10–15 минут.</div></div><button class="btn ghost" data-b="openw" data-k="'+wk+'">Начать</button></div>';
   if(!(day&&day.at)){
-    h+='<div class="tr-head pg"><div><h2>Привет! Как ты сегодня?</h2><p>'+e(greet())+' Начнём день с короткого вопроса: какой настрой и сколько времени есть на бренд.</p><div class="row" style="margin-top:12px"><button class="btn" data-b="openmorning">Ответить</button></div></div>'+'<span class="oval">'+headImg(1)+'</span></div>';
+    h+='<div class="tr-head pg"><div><h2>Привет! Как ты сегодня?</h2><p>'+e(greet())+' Начнём день с короткого вопроса: какой настрой и сколько времени есть на бренд.</p><div class="row" style="margin-top:12px"><button class="btn" data-b="openmorning">Ответить</button></div></div>'+glyph(1)+'</div>';
     return h+'</div>';
   }
   if(!td)td=S.today={d:d,k:day.mood||0,ids:(day.ids||[]).slice(),q:rnd(QUOTES),mdone:[]};
   var tl=TIMES.filter(function(t){return t.m===day.time})[0];
-  h+='<div class="tr-head pg"><div><h2>'+e(MOODS[td.k].t)+'</h2><div class="qwrap"><div class="qstamp"><p>'+e(td.q)+'</p></div></div><div class="row small" style="margin-top:8px"><span class="chip">'+e(tl?tl.t:"")+'</span><span class="chip">сегодня +'+(S.xpDay[d]||0)+' опыта</span></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-b="replan">Изменить настрой или время</button></div></div>'+'<span class="oval">'+headImg(td.k)+'</span></div>';
+  h+='<div class="tr-head pg"><div><h2>'+e(MOODS[td.k].t)+'</h2><p>'+e(td.q)+'</p><div class="row small" style="margin-top:8px"><span class="chip">'+e(tl?tl.t:"")+'</span><span class="chip">до запуска '+weeksLeft()+' нед.</span><span class="chip">сегодня +'+(S.xpDay[d]||0)+' опыта</span></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-b="replan">Изменить настрой или время</button></div></div>'+glyph(td.k)+'</div>';
   if(day.time===0&&!td.ids.length)h+='<div class="card"><h3>Сегодня без бренда</h3><div class="small muted">Отдыхаем. Если вдруг захочется, можно взять один маленький шаг.</div><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-b="todaymin">Дать один шаг</button></div></div>';
   else h+='<div class="lead">Список на сегодня. Выбираем одну задачу, и она появляется на сцене.</div>';
   td.ids.forEach(function(id){h+=pickCard(id)});
@@ -1234,7 +1247,7 @@ function viewToday(){
   h+='<div class="row"><button class="btn ghost sm" data-b="addtoday">Ещё задачу на сегодня</button><button class="btn ghost sm" data-b="newtask">Своя задача</button></div>';
   var ev=day.eve;
   h+='<div class="card row"><div class="grow"><h3>'+(ev?'Итог дня подведён':'Итог дня')+'</h3><div class="small muted">'+(ev?e([ev.feel,ev.text].filter(Boolean).join(" · ")||"Сохранено"):(hr>=18||hr<4?'Самое время: пара минут на выводы и план на завтра.':'Вечером спросим, как прошёл день, и вместе выберем задачи на завтра.'))+'</div></div><button class="btn'+(ev?' ghost':'')+'" data-b="openevening">'+(ev?'Изменить':'Подвести')+'</button></div>';
-  h+='<div class="card dark row"><div class="grow"><h3>Привал</h3><div class="small muted">Отдых тоже даёт опыт. Первые три раза за день.</div></div><button class="btn ghost" data-a="rest">Отдохнули</button></div>';
+  h+='<div class="card dark row"><div class="grow"><h3>Привал</h3><div class="small muted">Короткий перерыв между подходами.</div></div><button class="btn ghost" data-a="rest">Перерыв</button></div>';
   return h+'</div>';
 }
 
@@ -1242,7 +1255,7 @@ function viewToday(){
 function addCustom(name,cat,est){
   var id="u"+Date.now().toString(36);
   var t=[curStage(),id,name,cat,2,est,[],undefined,1];
-  S.custom.push(t);T.push(t);addXP(10);checkAch();persist();return id;
+  S.custom.push(t);T.push(t);checkAch();persist();return id;
 }
 function newTaskForm(){
   var cats=["цех","бренд","деньги","сообщество","продажи","юр","я"];
@@ -1386,33 +1399,33 @@ document.addEventListener("click",function(ev){
     var d=today(),day=dayRec(d),first=!day.eve;
     day.eve=r.eve;day.eve.at=Date.now();
     S.plan[addD(d,1)]=r.tmr.slice();
-    if(first)addXP(30);
+    if(first)addXP(10);
     closeRit();checkAch();persist();render();
-    toast(daySummary(d).any?"Итог сохранён. Хорошего вечера. +30 опыта":"Спасибо, что заглянула. Это тоже шаг. +30 опыта");return}
+    toast(daySummary(d).any?"Итог сохранён.":"Итог сохранён. Завтра — хотя бы одна задача.");return}
   if(a==="qscore"){grabQA();r.a.score=+b.dataset.v;drawRit();return}
   if(a==="wsave"||a==="msave"){
     grabQA();var bag=a==="wsave"?S.reviews.w:S.reviews.m,ex=bag[r.key];
     bag[r.key]={on:today(),a:r.a,at:Date.now()};
-    if(!ex)addXP(a==="wsave"?80:200);
+    if(!ex)addXP(a==="wsave"?50:150);
     var kind=a==="wsave"?"w":"m";
     checkAch();persist();
     if(kind==="m"){copyText(summaryText("m"))}
-    closeRit();render();toast(kind==="w"?"Итог недели сохранён. +80 опыта":"Итог месяца сохранён и скопирован. Пришли его Claude, разберём вместе. +200 опыта");return}
+    closeRit();render();toast(kind==="w"?"Итог недели сохранён. +50 опыта":"Итог месяца сохранён и скопирован. Пришли его Claude, разберём вместе. +150 опыта");return}
   if(a==="copysum"){grabQA();copyText(summaryText(b.dataset.k));return}
   if(a==="msgok"){S.msgSeen[id]=today();persist();render();return}
   if(a==="newtask"){ui.rit={kind:"form",form:"task",cat:"цех",est:30};$("modal").innerHTML='<div class="sheet" role="dialog" aria-modal="true"><button class="x" data-b="rclose" aria-label="Закрыть">×</button>'+newTaskForm()+'</div>';$("modal").hidden=false;document.body.classList.add("noscroll");return}
   if(a==="ntcat"||a==="ntest"){var p=b.parentNode;p.querySelectorAll(".pchip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");if(a==="ntcat")r.cat=b.dataset.v;else r.est=+b.dataset.v;return}
-  if(a==="ntsave"){var nm=$("ntName").value.trim();if(!nm){toast("Как назовём задачу?");return}var tdy=$("ntToday").checked,nid3=addCustom(nm,r.cat,r.est);if(tdy&&S.today&&S.today.d===today()){S.today.ids.push(nid3);dayRec(today()).ids=(dayRec(today()).ids||[]).concat([nid3])}closeRit();persist();render();toast("Своя задача добавлена. +10 опыта");return}
-  if(a==="matdone"){var m3=MAT[+b.dataset.i],k=matKey(m3),q=S.mats[k]=S.mats[k]||{};if(q.done){delete q.done;addXP(-40)}else{q.done=today();addXP(40);toast("Изучено. +40 опыта")}checkAch();persist();render();return}
+  if(a==="ntsave"){var nm=$("ntName").value.trim();if(!nm){toast("Как назовём задачу?");return}var tdy=$("ntToday").checked,nid3=addCustom(nm,r.cat,r.est);if(tdy&&S.today&&S.today.d===today()){S.today.ids.push(nid3);dayRec(today()).ids=(dayRec(today()).ids||[]).concat([nid3])}closeRit();persist();render();toast("Своя задача добавлена.");return}
+  if(a==="matdone"){var m3=MAT[+b.dataset.i],k=matKey(m3),q=S.mats[k]=S.mats[k]||{};if(q.done){delete q.done;addXP(-30)}else{q.done=today();addXP(30);toast("Изучено. +30 опыта")}checkAch();persist();render();return}
   if(a==="matnote"){ui.rit={kind:"form"};$("modal").innerHTML='<div class="sheet" role="dialog" aria-modal="true"><button class="x" data-b="rclose" aria-label="Закрыть">×</button>'+matNoteForm(+b.dataset.i)+'</div>';$("modal").hidden=false;document.body.classList.add("noscroll");return}
-  if(a==="mnsave"){var m4=MAT[+b.dataset.i],k2=matKey(m4),q2=S.mats[k2]=S.mats[k2]||{},had=!!q2.note;q2.note=$("mnText").value.trim();if(q2.note&&!had)addXP(20);closeRit();checkAch();persist();render();return}
+  if(a==="mnsave"){var m4=MAT[+b.dataset.i],k2=matKey(m4),q2=S.mats[k2]=S.mats[k2]||{},had=!!q2.note;q2.note=$("mnText").value.trim();if(q2.note&&!had)addXP(10);closeRit();checkAch();persist();render();return}
   if(a==="syncset"){syncSetup($("syncIn").value);render();return}
   if(a==="syncnow"){syncPull(true);return}
   if(a==="paircopy"){copyText(pairCode());return}
   if(a==="syncoff"){SYNC.url="";SYNC.key="";SYNC.st="off";try{localStorage.removeItem("inward-sync")}catch(x){}render();return}
   if(a==="openrev"){var kk=b.dataset.k,kind2=b.dataset.t;openRit(kind2==="w"?"week":"month",{key:kk});return}
 });
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&S){syncPull();env();if(!ui.rit)render();autoRit()}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&S){rigStart();syncPull();env();if(!ui.rit)render();autoRit()}});
 
 function fixState(){
   // свои задачи — обратно в общий список

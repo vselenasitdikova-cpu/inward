@@ -1,8 +1,8 @@
 /* Офлайн-режим: приложение открывается и без интернета.
    Свои файлы: сначала сеть (чтобы обновления приходили сразу), при её отсутствии — кэш.
    Запросы к Google-таблице и погоде не кэшируются. */
-const CACHE = "inward-v4";
-const SHELL = ["./", "index.html", "css/app.css?v=4", "js/plan.js?v=1", "js/app.js?v=4", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
+const CACHE = "inward-v5";
+const SHELL = ["./", "index.html", "css/app.css?v=5", "js/plan.js?v=2", "js/app.js?v=5", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

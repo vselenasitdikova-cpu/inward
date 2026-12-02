@@ -13,18 +13,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap">
-<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/app.css?v=5">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1><img class="hleaf" src="img/ginkgo.webp" alt="">INWARD<small>путь к истокам</small></h1>
+    <h1>INWARD<small>путь к истокам</small></h1>
     <button class="coins" id="coins" data-tab="awards" aria-label="Уровень и награды"></button>
   </header>
 
-  <div class="scenebox"><i class="tape t1"></i><i class="tape t2"></i>
+  <div class="scenebox">
   <div class="scene" id="scene" data-s="0" data-st="parked" data-pose="mug">
     <svg viewBox="0 -40 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Девушка и кот: привал у костра или дорога в фургоне">
       <defs>
@@ -45,6 +43,13 @@
         <g id="rtree"><path d="M-1.5 3L-1 -9H1L1.5 3Z" fill="#4A3826"/><circle cx="-4.2" cy="-14" r="7.6" style="fill:var(--leaf)"/><circle cx="4.6" cy="-14.6" r="7.2" style="fill:var(--leaf)"/><circle cx="0" cy="-19.4" r="7.6" style="fill:var(--leaf)"/><circle cx="-2.8" cy="-21" r="4.6" fill="#fff" opacity=".14"/><path d="M-10.5 -11Q0 -3.5 10.5 -11Q8 -7 0 -6Q-8 -7 -10.5 -11Z" fill="#000" opacity=".15"/></g>
         <g id="birch"><path d="M-1.3 3L-.9 -23H.9L1.3 3Z" fill="#E9E8E0"/><path d="M-1 -4h1.4M.1 -9h1.1M-.9 -14h1.2M0 -19h1" stroke="#2B2B26" stroke-width=".7"/><path d="M0 -9L4.4 -13.6" stroke="#E9E8E0" stroke-width=".9" stroke-linecap="round"/><circle cx="-2.4" cy="-25" r="5.6" style="fill:var(--leaf)" opacity=".94"/><circle cx="3.2" cy="-23" r="5.2" style="fill:var(--leaf)" opacity=".94"/><circle cx="0" cy="-29" r="5.2" style="fill:var(--leaf)"/><circle cx="-1.6" cy="-30" r="2.8" fill="#fff" opacity=".16"/></g>
         <g id="rock"><path d="M-9 0L-7 -6.4L-2 -9.6L4.6 -8L9.4 -2.6L10.4 0Z" fill="#8F958F"/><path d="M-2 -9.6L4.6 -8L9.4 -2.6L10.4 0L1 0Z" fill="#000" opacity=".14"/><path d="M-7 -6.4L-2 -9.6L1 -5Z" fill="#fff" opacity=".14"/></g>
+        <!-- ===== риг героини и кота: части одной картинки ===== -->
+        <clipPath id="cHead" clipPathUnits="userSpaceOnUse"><path d="M10 0H104V46L92 54L80 60L68 63L52 64L30 66L10 60Z"/></clipPath>
+        <clipPath id="cArm" clipPathUnits="userSpaceOnUse"><path d="M96 50H132V88L120 96L110 106L94 108L84 100L90 84L96 70Z"/></clipPath>
+        <mask id="mGirl" maskUnits="userSpaceOnUse" x="0" y="0" width="197" height="225"><rect width="197" height="225" fill="#fff"/><path d="M10 0H104V46L92 54L80 60L68 63L52 64L30 66L10 60ZM96 50H132V88L120 96L110 106L94 108L84 100L90 84L96 70Z" fill="#000"/></mask>
+        <clipPath id="cCatHead" clipPathUnits="userSpaceOnUse"><path d="M8 0H92V40L80 46L62 49H38L20 46L8 40Z"/></clipPath>
+        <clipPath id="cTail" clipPathUnits="userSpaceOnUse"><path d="M84 108H114V146H80V126Z"/></clipPath>
+        <mask id="mCat" maskUnits="userSpaceOnUse" x="0" y="0" width="114" height="146"><rect width="114" height="146" fill="#fff"/><path d="M8 0H92V40L80 46L62 49H38L20 46L8 40ZM84 108H114V146H80V126Z" fill="#000"/></mask>
         <!-- ===== привал: материалы ===== -->
         <filter id="stk" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius=".55" result="d"/><feGaussianBlur in="d" stdDeviation=".55" result="sb"/><feOffset in="sb" dx=".35" dy=".6" result="so"/><feComponentTransfer in="so" result="sh"><feFuncA type="linear" slope=".3"/></feComponentTransfer><feFlood flood-color="#FBF6EA" result="w"/><feComposite in="w" in2="d" operator="in" result="b"/><feMerge><feMergeNode in="sh"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B07A5C"/><stop offset=".45" stop-color="#DDAE8C"/><stop offset=".85" stop-color="#EFC7A5"/><stop offset="1" stop-color="#F6D2B0"/></linearGradient>
@@ -121,7 +126,7 @@
         <!-- костёр -->
         <g class="fire" id="fireArt">
           <ellipse cx="250" cy="163.6" rx="16" ry="2.4" fill="#3A3420" opacity=".22"/>
-          <g filter="url(#stk)">
+          <g>
             <g id="fStones"><ellipse cx="237.6" cy="161.4" rx="3.6" ry="2.4" fill="#8F8B76"/><ellipse cx="243" cy="163.2" rx="3.8" ry="2.4" fill="#9C9883"/><ellipse cx="250" cy="163.8" rx="3.8" ry="2.4" fill="#8F8B76"/><ellipse cx="257" cy="163.2" rx="3.8" ry="2.4" fill="#9C9883"/><ellipse cx="262.4" cy="161.4" rx="3.6" ry="2.4" fill="#8F8B76"/>
               <g fill="#B5B19A"><ellipse cx="237" cy="160.4" rx="2" ry=".7"/><ellipse cx="242.4" cy="162.2" rx="2.1" ry=".7"/><ellipse cx="249.4" cy="162.8" rx="2.1" ry=".7"/><ellipse cx="256.4" cy="162.2" rx="2.1" ry=".7"/><ellipse cx="261.8" cy="160.4" rx="2" ry=".7"/></g></g>
             <g id="fLogs"><path d="M239.6 161.8L258.2 152.6" stroke="#6B4A2E" stroke-width="3.6" stroke-linecap="round"/><path d="M260.4 161.8L241.8 152.6" stroke="#5A3D25" stroke-width="3.6" stroke-linecap="round"/>
@@ -143,18 +148,28 @@
         <g id="campFigs">
           <!-- героиня: стикеры из листа персонажей -->
           <g class="pose p-mug"><ellipse cx="206" cy="165.4" rx="21" ry="1.8" fill="#3A3420" opacity=".25"/>
-            <g class="breathe"><image href="img/sitmug.webp" x="185" y="119" width="40.3" height="46" filter="url(#stk)"/></g>
+            <g transform="translate(185 119) scale(.20457)"><g id="rGirl">
+              <ellipse cx="40" cy="60" rx="26" ry="8" fill="#4A3020"/><ellipse cx="72" cy="66" rx="7" ry="6" fill="#D9A27E"/><ellipse cx="96" cy="100" rx="12" ry="9" fill="#EFE3CC"/>
+              <image href="img/sitmug.webp" width="197" height="225" mask="url(#mGirl)"/>
+              <g id="rArm"><image href="img/sitmug.webp" width="197" height="225" clip-path="url(#cArm)"/></g>
+              <g id="rHead"><image href="img/sitmug.webp" width="197" height="225" clip-path="url(#cHead)"/></g>
+            </g></g>
             <path class="steam2" d="M207.6 128.6q1.6 -2.6 0 -5.2t0 -5.2"/><path class="steam2" d="M210 128.4q1.6 -2.6 0 -5.2t0 -5.2" style="animation-delay:-1.4s"/></g>
           <g class="pose p-note"><ellipse cx="205" cy="165.4" rx="20" ry="1.8" fill="#3A3420" opacity=".25"/>
-            <g class="breathe"><image href="img/crouch.webp" x="186" y="127" width="37.8" height="38" filter="url(#stk)"/></g>
+            <g class="breathe"><image href="img/crouch.webp" x="186" y="127" width="37.8" height="38"/></g>
             <g class="hearts"><path d="M219 128.5c-.9-1.2-2.6-.3-1.6 1l1.6 1.6 1.6-1.6c1-1.3-.7-2.2-1.6-1Z" fill="#B4632A"/></g></g>
           <g class="pose p-sleep"><ellipse cx="204" cy="165.4" rx="23" ry="1.8" fill="#3A3420" opacity=".25"/>
-            <g class="breathe"><image href="img/sleep.webp" x="182" y="138" width="43" height="27" filter="url(#stk)"/></g>
+            <g class="breathe"><image href="img/sleep.webp" x="182" y="138" width="43" height="27"/></g>
             <g class="zzz" font-family="Source Serif 4,Georgia,serif" font-weight="700" fill="#55552E"><text x="214" y="137" font-size="4">z</text><text x="217.5" y="133" font-size="5" style="animation-delay:-.9s">z</text><text x="221.5" y="128.4" font-size="6" style="animation-delay:-1.8s">Z</text></g></g>
           <!-- кот -->
-          <g class="cat c-front"><ellipse cx="270" cy="165.4" rx="8" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_front.webp" x="263.2" y="148" width="13.3" height="17" filter="url(#stk)"/></g>
-          <g class="cat c-stretch"><ellipse cx="270" cy="165.4" rx="11" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_stretch.webp" x="258" y="152.5" width="23.5" height="12.5" filter="url(#stk)"/></g>
-          <g class="cat c-sleep"><ellipse cx="271" cy="165.4" rx="9" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_sleep.webp" x="262" y="154" width="18.4" height="11" filter="url(#stk)"/></g>
+          <g class="cat c-front"><ellipse cx="270" cy="165.4" rx="8" ry="1.2" fill="#3A3420" opacity=".22"/><g transform="translate(263.2 148) scale(.11644)"><g id="rCat">
+              <ellipse cx="50" cy="47" rx="22" ry="6" fill="#F1E2C8"/>
+              <image href="img/cat_front.webp" width="114" height="146" mask="url(#mCat)"/>
+              <g id="rCatTail"><image href="img/cat_front.webp" width="114" height="146" clip-path="url(#cTail)"/></g>
+              <g id="rCatHead"><image href="img/cat_front.webp" width="114" height="146" clip-path="url(#cCatHead)"/></g>
+            </g></g></g>
+          <g class="cat c-stretch"><ellipse cx="270" cy="165.4" rx="11" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_stretch.webp" x="258" y="152.5" width="23.5" height="12.5"/></g>
+          <g class="cat c-sleep"><ellipse cx="271" cy="165.4" rx="9" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_sleep.webp" x="262" y="154" width="18.4" height="11"/></g>
         </g>
 
         <!-- трава и светлячки -->
@@ -176,28 +191,13 @@
           <path d="M45 4V44M75 4V44" stroke="#223230" stroke-width=".9" opacity=".5" fill="none"/><rect x="66" y="29" width="6" height="1.8" rx=".9" fill="#223230" opacity=".7"/>
           <rect x="14" y="9" width="28" height="17" rx="3" fill="#F0DDAA"/>
           <ellipse cx="28" cy="27" rx="12" ry="3" fill="#D8B070" opacity=".5"/>
-          <g class="inside">
-            <path d="M21 26Q19 16.5 27 16Q34 16.5 33 26Z" fill="#C9833F"/>
-            <ellipse cx="28" cy="22" rx="3" ry="3.4" fill="#F0DDB8"/>
-            <circle cx="28" cy="14.6" r="4.2" fill="#C9833F"/>
-            <path d="M24.4 12.4L25 8.2L28 11.2ZM28 11.2L31 8.2L31.6 12.4Z" fill="#C9833F"/>
-            <path d="M26.6 10.6v1.6M28 10.4v1.6M29.4 10.6v1.6" stroke="#7A4A22" stroke-width=".5"/>
-            <circle cx="26.7" cy="14.6" r=".8" fill="#223230"/><circle cx="29.7" cy="14.6" r=".8" fill="#223230"/><path d="M27.6 16.2h.9" stroke="#223230" stroke-width=".6"/>
-            <path class="tail2" d="M33 25Q38 25 37.5 19.5" stroke="#C9833F" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </g>
+          <g class="inside"><image href="img/cat_side.webp" x="22" y="10.6" width="10.2" height="15.6"/></g>
           <rect x="14" y="9" width="28" height="17" rx="3" fill="url(#glass)"/><rect x="14" y="9" width="28" height="17" rx="3" fill="none" stroke="#223230" stroke-width="1.2"/>
           <rect x="49" y="9" width="23" height="17" rx="3" fill="#E6CF9C"/>
           <path d="M60 9V13" stroke="#223230" stroke-width=".7"/><path d="M55 22Q56 15 60 14Q64 15 65 22Z" fill="#5E7A4A"/><path d="M57 22Q58 17 60 17Q62 17 63 22Z" fill="#7E9A5E"/><rect x="56" y="21.5" width="8" height="4.5" rx="1" fill="#8A5F36"/>
           <rect x="49" y="9" width="23" height="17" rx="3" fill="url(#glass)"/><rect x="49" y="9" width="23" height="17" rx="3" fill="none" stroke="#223230" stroke-width="1.2"/>
           <path d="M79 8H88L99.5 24.5H79Z" fill="#E9D9AE"/>
-          <g clip-path="url(#cpD)" class="inside">
-            <path class="hair" d="M83 13Q77 18 79 27" stroke="#3B2A22" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-            <path d="M80 26Q81 19.5 86.5 19.5Q92 19.5 93 26Z" fill="#CFC5A0"/>
-            <circle cx="86.5" cy="15" r="4.6" fill="#E6BE9C"/>
-            <path d="M81.6 15.5Q81 9.4 86.6 9.4Q92 9.6 91.4 15Q89 12.2 86 12.6Q83.5 13 82.6 18Z" fill="#3B2A22"/>
-            <circle cx="88.6" cy="15.4" r=".6" fill="#223230"/>
-            <ellipse cx="94.5" cy="22" rx="1.6" ry="5" fill="none" stroke="#223230" stroke-width="1.2"/>
-          </g>
+          <g clip-path="url(#cpD)" class="inside"><path d="M80 26Q81 20.6 86.6 20.6Q92 20.6 93 26Z" fill="#F0E6D2"/><image href="img/head1.webp" x="79.6" y="9" width="14" height="13.8"/><ellipse cx="95" cy="22" rx="1.6" ry="5" fill="none" stroke="#223230" stroke-width="1.2"/></g>
           <path d="M79 8H88L99.5 24.5H79Z" fill="url(#glass)"/><path d="M79 8H88L99.5 24.5H79Z" fill="none" stroke="#223230" stroke-width="1.2" stroke-linejoin="round"/>
           <g transform="translate(60 37.5) scale(.75)"><path d="M0 0C3-4 8-2 8 3C8 9 1 10-2 6C-5 2-2-2 1-1C3 0 3 3 1.5 3.5" stroke="#BEB692" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
           <path d="M111 40H119V44.5Q119 46 117.5 46H111Z" fill="#223230"/>
@@ -221,7 +221,7 @@
         <circle cx="116" cy="31.2" r="4" fill="#FFF3D2" filter="url(#softb)" style="opacity:calc(var(--beam)*.5)"/><ellipse cx="115.6" cy="31.2" rx="2.6" ry="1.9" fill="#FFF8E4" style="opacity:var(--beam)"/>
         <g style="opacity:var(--wglow)"><rect x="14" y="9" width="28" height="17" rx="3" fill="#FFD98A" opacity=".28"/><rect x="49" y="9" width="23" height="17" rx="3" fill="#FFD98A" opacity=".32"/><path d="M79 8H88L99.5 24.5H79Z" fill="#FFD98A" opacity=".25"/></g>
       </g>
-      <g id="campW2" transform="translate(0 -4)"><use href="#poolArt" style="opacity:var(--wglow);mix-blend-mode:screen"/><circle id="fireG2" cx="246" cy="152" r="52" fill="url(#fireglow)" opacity="0" style="transition:opacity 1s;mix-blend-mode:screen"/><use href="#fireArt"/></g>
+      <g id="campW2" transform="translate(0 -4)"><use href="#poolArt" style="opacity:var(--wglow);mix-blend-mode:screen"/><circle id="fireG2" cx="246" cy="152" r="52" fill="url(#fireglow)" opacity="0" style="transition:opacity 1s;mix-blend-mode:screen"/><use href="#fFlames" style="mix-blend-mode:screen;opacity:calc(var(--wglow)*.5)"/></g>
     </svg>
     <div class="hud" id="hud"><div class="hdate" id="hDate"></div><div class="htask" id="hTask"></div><div class="htimer" id="hTimer"></div><div class="hsub" id="hSub"></div></div>
     <button class="wxchip" id="wxChip" aria-haspopup="true"></button>
@@ -245,7 +245,7 @@
 <div class="modal" id="modal" hidden></div>
 <div class="celeb" id="celeb" hidden></div>
 <div class="toast" id="toast" hidden></div>
-<script src="js/plan.js?v=1"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/plan.js?v=2"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
