@@ -333,7 +333,7 @@ function taskHTML(t){
   return h+'</div>';
 }
 var COMPASS='<svg class="compass" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke-dasharray="1.6 3.6" stroke-linecap="round"/><circle cx="32" cy="32" r="21" opacity=".5"/><path d="M32 7L36.4 27.6L57 32L36.4 36.4L32 57L27.6 36.4L7 32L27.6 27.6Z" fill="currentColor" fill-opacity=".16" stroke-linejoin="round"/><path d="M32 12L35.2 29L32 32L28.8 29Z" fill="var(--mustard)" stroke="none"/><circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/><text x="32" y="7" text-anchor="middle" font-size="8" font-style="italic" fill="currentColor" stroke="none" style="font-family:var(--display)">С</text></svg>';
-var VANPIN='<svg viewBox="0 0 60 34" aria-hidden="true"><ellipse cx="30" cy="31.5" rx="26" ry="2" fill="#000" opacity=".16"/><path d="M3 9Q3 4 8 4H37Q42 4 45 9L52 17Q57 18 58 21V27H3Z" fill="#6D8C8F"/><rect x="3" y="21" width="55" height="6" fill="#3E5C5C"/><rect x="3" y="20" width="55" height="1.2" fill="#BEB692"/><rect x="8" y="8" width="12" height="9" rx="2" fill="#F0DDAA"/><rect x="23" y="8" width="11" height="9" rx="2" fill="#E6CF9C"/><path d="M38 8H43L50 16.5H38Z" fill="#E9D9AE"/><rect x="9" y="0" width="22" height="4" rx="1.6" fill="#8A5F36"/><circle cx="14" cy="27.5" r="4.6" fill="#262B29"/><circle cx="14" cy="27.5" r="2.2" fill="#C4CDCA"/><circle cx="45" cy="27.5" r="4.6" fill="#262B29"/><circle cx="45" cy="27.5" r="2.2" fill="#C4CDCA"/><ellipse cx="57" cy="21" rx="1.6" ry="1.2" fill="#F6EDC0"/></svg>';
+var VANPIN='<svg viewBox="0 0 60 34" aria-hidden="true"><ellipse cx="30" cy="31.5" rx="26" ry="2" fill="#000" opacity=".16"/><path d="M3 9Q3 4 8 4H37Q42 4 45 9L52 17Q57 18 58 21V27H3Z" fill="#6D8C8F"/><rect x="3" y="21" width="55" height="6" fill="#3E5C5C"/><rect x="3" y="20" width="55" height="1.2" fill="#CDBF9C"/><rect x="8" y="8" width="12" height="9" rx="2" fill="#F0DDAA"/><rect x="23" y="8" width="11" height="9" rx="2" fill="#E6CF9C"/><path d="M38 8H43L50 16.5H38Z" fill="#E9D9AE"/><rect x="9" y="0" width="22" height="4" rx="1.6" fill="#8A5F36"/><circle cx="14" cy="27.5" r="4.6" fill="#262B29"/><circle cx="14" cy="27.5" r="2.2" fill="#C4CDCA"/><circle cx="45" cy="27.5" r="4.6" fill="#262B29"/><circle cx="45" cy="27.5" r="2.2" fill="#C4CDCA"/><ellipse cx="57" cy="21" rx="1.6" ry="1.2" fill="#F6EDC0"/></svg>';
 function scal(cx,cy,r,n){
   var P=[],i,d;
   for(i=0;i<n;i++){var a=i/n*2*Math.PI-Math.PI/2;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
@@ -440,7 +440,7 @@ function pickCard(id){
 }
 function greet(){var h=tk().h;return h<5?"Тихая ночь. Мы у костра.":h<11?"Доброе утро.":h<17?"Добрый день.":h<22?"Добрый вечер.":"Поздний вечер. Костёр ещё горит."}
 /* ===== Лес: мягкий журнал деятельности. Ничего не сравнивает и не считает серии. ===== */
-var CAT={"цех":{c:"#3F7A55",s:"pine"},"бренд":{c:"#D17A38",s:"round"},"деньги":{c:"#D9AE3C",s:"round"},"сообщество":{c:"#E58FA3",s:"round"},"продажи":{c:"#4C8FA0",s:"pine"},"юр":{c:"#8DB075",s:"birch"},"я":{c:"#9C8BC9",s:"round"},"минимум":{c:"#BEB692",s:"round"}};
+var CAT={"цех":{c:"#5E6B32",s:"pine"},"бренд":{c:"#B3632A",s:"round"},"деньги":{c:"#D6A44A",s:"round"},"сообщество":{c:"#C98E86",s:"round"},"продажи":{c:"#7D938E",s:"pine"},"юр":{c:"#9AA36A",s:"birch"},"я":{c:"#9A8AA6",s:"round"},"минимум":{c:"#CDBF9C",s:"round"}};
 var CATS=["цех","бренд","деньги","сообщество","продажи","юр","я","минимум"];
 var WDS=["вс","пн","вт","ср","чт","пт","сб"],WDL=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
 var MONG=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
@@ -631,6 +631,8 @@ function logTasks(lv){
 }
 
 function rays(n,r1,r2){var d="",i,a;for(i=0;i<n;i++){a=i/n*2*Math.PI;d+="M"+(20+r1*Math.cos(a)).toFixed(1)+" "+(20+r1*Math.sin(a)).toFixed(1)+"L"+(20+r2*Math.cos(a)).toFixed(1)+" "+(20+r2*Math.sin(a)).toFixed(1)}return d}
+var HEADS=[4,1,3,2];
+function headImg(k){return '<img class="headimg" src="img/head'+HEADS[k]+'.webp" alt="" width="118" height="114">'}
 function glyph(k){
   var o='<svg class="glyph" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',b;
   if(k===0)b='<path d="M25 6.5a13.5 13.5 0 1 0 9 22.5A11 11 0 0 1 25 6.5Z" style="fill:var(--mustard)"/><path d="M31 8v4M29 10h4"/>';
@@ -651,7 +653,7 @@ function viewDiary(){
   h+='<div class="tr-head pg"><div><h2>Дневник пути</h2><p>'+e(wins?"Мы идём. Неделя уже не пустая.":"Пока тихо. Сюда можно записать самое первое наблюдение.")+'</p></div>'+spiralSVG().replace('<svg ','<svg class="glyph" ')+'</div>';
   h+='<div class="row small"><span class="chip">за неделю: '+wins+' шагов</span><span class="chip">действие по продукту на неделе: '+(wp?'есть':'пока нет')+'</span><span class="chip">в делах: '+fmtMin(tot)+'</span><span class="chip">задач закрыто: '+(doneCount()+S.minLog.length)+'</span></div>';
   h+=reviewsCard();
-  h+='<div class="card stack"><h3>Запись с привала</h3><textarea id="note" rows="3" placeholder="Что заметили сегодня: ткань, свет, ощущение"></textarea><div class="row"><button class="btn" data-a="note">Сохранить запись</button></div>';
+  h+='<div class="card stack postcard"><div class="pchead"><div class="pctitle">POST CARD<small>запись с привала · '+e(shortDay(today()))+'</small></div><span class="pcstamp"><img src="img/fern.webp" alt=""></span></div><textarea id="note" rows="3" placeholder="Что заметили сегодня: ткань, свет, ощущение"></textarea><div class="row"><button class="btn" data-a="note">Сохранить запись</button></div>';
   S.diary.slice().reverse().slice(0,8).forEach(function(n){h+='<div class="entry"><time>'+e(n.d)+'</time>'+e(n.t)+'</div>'});
   h+='</div>';
   h+='<div class="card dark"><h3 style="margin-bottom:6px">Если станет трудно</h3>';
@@ -670,7 +672,9 @@ function clock(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);s=s%60;return St
 function hud(){
   var f=focusInfo(),sc=document.getElementById("scene"),run=!!(S.timer&&S.timer.run);
   driveSync(run);
-  sc.setAttribute("data-pose",f&&!run?"note":"mug");
+  var hh=tk().h,night=hh<6;
+  sc.setAttribute("data-pose",run?"mug":(f?"note":(night?"sleep":"mug")));
+  if(!KOT.tmp)sc.setAttribute("data-cat",(night||hh>=23)?"sleep":"front");
   document.getElementById("hTask").textContent=f?f.name:"Задача не выбрана";
   var tm=document.getElementById("hTimer"),sub=document.getElementById("hSub");
   if(f){tm.hidden=false;tm.textContent=clock(S.timer&&S.timer.id===f.id?timerMs():0);
@@ -735,6 +739,13 @@ document.addEventListener("click",function(ev){
 
 /* глоток из кружки: плечо и локоть поворачиваются как суставы */
 var SIP={next:Date.now()+5000,on:false};
+/* кот иногда потягивается */
+var KOT={next:Date.now()+20000,tmp:false};
+function catTick(){
+  var sc=$("scene");if(!sc||KOT.tmp||Date.now()<KOT.next||sc.getAttribute("data-cat")!=="front"||DR.st!=="parked"||RM)return;
+  KOT.tmp=true;sc.setAttribute("data-cat","stretch");
+  setTimeout(function(){KOT.tmp=false;KOT.next=Date.now()+25000+Math.random()*35000;hud()},3800);
+}
 function sipEase(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function sipW(p){if(p<.28)return sipEase(p/.28);if(p<.62)return 1;if(p<.92)return 1-sipEase((p-.62)/.3);return 0}
 function sipStart(){
@@ -755,7 +766,7 @@ function tick(){
   }
   if(_tick%20===0){env();if(landV()!==ui.lv){buildScene();setScene()}}
   if(_tick%60===0)autoRit();
-  if(Date.now()>SIP.next)sipStart();
+  catTick();
 }
 
 
@@ -1060,7 +1071,7 @@ function ritMorning(r){
   }
   if(r.step==="mood"){
     h+=dots(3,0)+'<div class="ccap">'+e(DF.format(new Date(Date.now()-DAY_SHIFT)))+'</div><h2>'+e(greet())+' Какой сегодня настрой?</h2><p class="lead">От ответа зависит, сколько шагов выпадет на день. Тихий день тоже часть пути.</p><div class="moods">';
-    MOODS.forEach(function(m){h+='<button class="mood" data-b="rmood" data-k="'+m.k+'">'+glyph(m.k)+'<b>'+e(m.t)+'</b><span class="small muted">'+e(m.d)+'</span></button>'});
+    MOODS.forEach(function(m){h+='<button class="mood" data-b="rmood" data-k="'+m.k+'">'+headImg(m.k)+'<b>'+e(m.t)+'</b><span class="small muted">'+e(m.d)+'</span></button>'});
     return h+'</div>';
   }
   if(r.step==="time"){
@@ -1195,12 +1206,12 @@ function viewToday(){
   if(mk)h+='<div class="card dark row"><div class="grow"><h3>Итог месяца: '+e(monthName(mk))+'</h3><div class="small muted">Самый важный разбор. Где мы, что меняем, куда идём.</div></div><button class="btn ghost" data-b="openm" data-k="'+mk+'">Начать</button></div>';
   if(wk)h+='<div class="card dark row"><div class="grow"><h3>Итог недели</h3><div class="small muted">Цифры недели и пара честных строк, 10–15 минут.</div></div><button class="btn ghost" data-b="openw" data-k="'+wk+'">Начать</button></div>';
   if(!(day&&day.at)){
-    h+='<div class="tr-head pg"><div><h2>Привет! Как ты сегодня?</h2><p>'+e(greet())+' Начнём день с короткого вопроса: какой настрой и сколько времени есть на бренд.</p><div class="row" style="margin-top:12px"><button class="btn" data-b="openmorning">Ответить</button></div></div>'+glyph(1)+'</div>';
+    h+='<div class="tr-head pg"><div><h2>Привет! Как ты сегодня?</h2><p>'+e(greet())+' Начнём день с короткого вопроса: какой настрой и сколько времени есть на бренд.</p><div class="row" style="margin-top:12px"><button class="btn" data-b="openmorning">Ответить</button></div></div>'+'<span class="oval">'+headImg(1)+'</span></div>';
     return h+'</div>';
   }
   if(!td)td=S.today={d:d,k:day.mood||0,ids:(day.ids||[]).slice(),q:rnd(QUOTES),mdone:[]};
   var tl=TIMES.filter(function(t){return t.m===day.time})[0];
-  h+='<div class="tr-head pg"><div><h2>'+e(MOODS[td.k].t)+'</h2><p>'+e(td.q)+'</p><div class="row small" style="margin-top:8px"><span class="chip">'+e(tl?tl.t:"")+'</span><span class="chip">сегодня +'+(S.xpDay[d]||0)+' опыта</span></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-b="replan">Изменить настрой или время</button></div></div>'+glyph(td.k)+'</div>';
+  h+='<div class="tr-head pg"><div><h2>'+e(MOODS[td.k].t)+'</h2><div class="qwrap"><div class="qstamp"><p>'+e(td.q)+'</p></div></div><div class="row small" style="margin-top:8px"><span class="chip">'+e(tl?tl.t:"")+'</span><span class="chip">сегодня +'+(S.xpDay[d]||0)+' опыта</span></div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-b="replan">Изменить настрой или время</button></div></div>'+'<span class="oval">'+headImg(td.k)+'</span></div>';
   if(day.time===0&&!td.ids.length)h+='<div class="card"><h3>Сегодня без бренда</h3><div class="small muted">Отдыхаем. Если вдруг захочется, можно взять один маленький шаг.</div><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-b="todaymin">Дать один шаг</button></div></div>';
   else h+='<div class="lead">Список на сегодня. Выбираем одну задачу, и она появляется на сцене.</div>';
   td.ids.forEach(function(id){h+=pickCard(id)});
