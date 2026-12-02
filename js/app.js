@@ -207,6 +207,19 @@ function wxNow(){
   return {k:"clear",src:"не задана"};
 }
 function darkAt(h){if(h>=21||h<5)return 1;if(h<7)return 1-(h-5)/2;if(h<17)return 0;return Math.min(1,(h-17)/3)}
+/* костёр меняется с погодой: дождь гасит и дымит, снег ложится шапками, туман размывает свет */
+function fireWx(k,d){
+  var sc=document.getElementById("scene");sc.setAttribute("data-wx",k);
+  var sz={clear:1,cloudy:.95,fog:.9,snow:.78,rain:.5}[k]||1;
+  var fl=document.getElementById("fFlames");if(fl)fl.setAttribute("transform","translate(250 160) scale("+sz+" "+(sz*(k==="rain"?.9:1))+") translate(-250 -160)");
+  var show=function(id,on){var n=document.getElementById(id);if(n)n.setAttribute("display",on?"inline":"none")};
+  show("fRain",k==="rain");show("fSnow",k==="snow");show("fSparks",k!=="rain");
+  var sm=document.getElementById("fSmoke");if(sm)sm.setAttribute("transform",k==="rain"?"translate(250 140) scale(1.6) translate(-250 -140)":"");
+  if(sm)sm.style.opacity=k==="rain"?"1":(k==="fog"?".6":".8");
+  var g=document.getElementById("fireG");if(g){var base=(.25+d*.55)*(k==="rain"?.45:k==="snow"?.8:1);g.style.opacity=base.toFixed(2);g.setAttribute("r",k==="fog"?"62":"44")}
+  var g2=document.getElementById("fireG2");if(g2)g2.style.opacity=(d*.45*(k==="rain"?.4:1)).toFixed(2);
+  sc.style.setProperty("--fire",((.3+d*.7)*(k==="rain"?.5:1)).toFixed(2));
+}
 function env(){
   var t=tk(),h=t.h+t.m/60,d=darkAt(h),w=Math.max(0,1-Math.abs(h-6.1)/1.3,1-Math.abs(h-18.4)/1.5);
   var sc=document.getElementById("scene"),wx=wxNow(),k=wx.k;
@@ -226,6 +239,7 @@ function env(){
   document.getElementById("fireG2").style.opacity=(d*.55).toFixed(2);
   ["Cloudy","Rain","Snow","Fog"].forEach(function(n){var on=(n==="Cloudy"&&(k==="cloudy"||k==="rain"||k==="snow"))||(n==="Rain"&&k==="rain")||(n==="Snow"&&k==="snow")||(n==="Fog"&&k==="fog");document.getElementById("wx"+n).classList.toggle("on",on)});
   document.getElementById("parts").style.opacity=(k==="rain"||k==="fog")?.25:1;
+  fireWx(k,d);
   var chip=document.getElementById("wxChip");
   chip.textContent=t.hh+" · Ташкент · "+(wx.src==="не задана"?"погода?":WX[k]+(wx.temp!=null?" "+(wx.temp>0?"+":"")+Math.round(wx.temp)+"°":""));
   chip.title="Время идёт по Ташкенту. Нажми, чтобы выбрать погоду за окном.";

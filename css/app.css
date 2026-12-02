@@ -446,3 +446,11 @@ textarea{font-size:16px}
 /* разделы: лист-стикер у заголовка */
 .tr-head.pg>div:first-child{position:relative}
 body{background-color:var(--bg)}
+
+/* костёр по погоде */
+#fFlames{transition:transform 1.2s ease}
+.puff{fill:none;stroke:#E8EAE4;stroke-width:1;stroke-linecap:round;opacity:0;animation:puff 2.6s ease-out infinite}
+@keyframes puff{0%{opacity:0;transform:translateY(1px)}30%{opacity:.6}100%{opacity:0;transform:translate(2px,-7px)}}
+.sizzle{opacity:0;animation:sizzle 1.2s ease-out infinite}
+@keyframes sizzle{0%{opacity:.9;transform:translateY(-3px)}60%{opacity:.6;transform:translateY(0)}100%{opacity:0;transform:translateY(0) scale(2)}}
+@media (prefers-reduced-motion:reduce){.puff,.sizzle{animation:none}}
