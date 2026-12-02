@@ -65,7 +65,7 @@ function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ================= Справочники ================= */
-const DIRS={"цех":["var(--green)","var(--green-soft)","#3F5A3E"],"бренд":["var(--terra)","var(--terra-soft)","#AE5230"],"деньги":["#7A5418","var(--ochre-soft)","#B9832F"],"сообщество":["var(--water)","var(--water-soft)","#4F7779"],"продажи":["var(--wood)","var(--wood-soft)","#7A5234"],"юр":["var(--slate)","var(--slate-soft)","#56657A"],"я":["var(--olive)","var(--olive-soft)","#6E6C2E"],"минимум":["var(--ink-3)","var(--surface-2)","#9A9F94"],"без задачи":["var(--ink-3)","var(--surface-2)","#B5B0A2"]};
+const DIRS={"цех":["var(--green)","var(--green-soft)","#5B7F52"],"бренд":["var(--terra)","var(--terra-soft)","#AE5230"],"деньги":["#7A5418","var(--ochre-soft)","#B9832F"],"сообщество":["var(--water)","var(--water-soft)","#4F7779"],"продажи":["var(--wood)","var(--wood-soft)","#7A5234"],"юр":["var(--slate)","var(--slate-soft)","#56657A"],"я":["var(--olive)","var(--olive-soft)","#6E6C2E"],"минимум":["var(--ink-3)","var(--surface-2)","#9A9F94"],"без задачи":["var(--ink-3)","var(--surface-2)","#B5B0A2"]};
 const DIR_LIST=["цех","бренд","деньги","сообщество","продажи","юр","я"];
 const PRIO={1:"блокирует путь",2:"важно",3:"можно позже"};
 const BUDGETS=[{m:0,t:"Сегодня нет времени",s:"Ничего не планируем"},{m:15,t:"10–15 минут",s:"Один короткий шаг"},{m:45,t:"30–60 минут",s:"Одна-две задачи"},{m:90,t:"Больше часа",s:"Можно взять крупное"}];

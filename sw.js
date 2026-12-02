@@ -1,8 +1,8 @@
 /* INWARD · service worker.
    Свои файлы: сначала сеть (обновления приходят сразу), без сети — из кэша, чтобы интерфейс открывался.
    Запросы к Google-таблице не кэшируются. */
-const CACHE = "inward-v20";
-const SHELL = ["./", "index.html", "css/app.css?v=20", "js/plan.js?v=20", "js/scene.js?v=20", "js/app.js?v=20", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
+const CACHE = "inward-v21";
+const SHELL = ["./", "index.html", "css/app.css?v=21", "js/plan.js?v=21", "js/scene.js?v=21", "js/app.js?v=21", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

@@ -100,7 +100,7 @@ function render(stage,opt){
   if(p.kind==="mount"||p.kind==="summer")s+='<path d="M118 46L131 61L124 60L118 64L111 59L106 60ZM296 42L309 57L302 56L296 60L289 55L284 57ZM204 64L213 74L204 72L197 74Z" fill="#FBFBF6" opacity="'+(p.kind==="summer"?.7:1)+'"/>';
   /* средний план: холмы и лес */
   s+='<path d="M0 132Q60 108 130 122T270 116T400 124V170H0Z" fill="'+p.hill+'"/>';
-  var tc=p.kind==="autumn"?["#C8863E","#9C6B2E","#B4572F"]:p.kind==="spring"?["#7E9A5C","#93AE6B","#6E8B50"]:p.kind==="summer"?["#5E7A44","#6F8A4E","#4E6B3A"]:["#3F5A3E","#4C6648","#344B33"];
+  var tc=p.kind==="autumn"?["#C8863E","#9C6B2E","#B4572F"]:p.kind==="spring"?["#7E9A5C","#93AE6B","#6E8B50"]:p.kind==="summer"?["#5E7A44","#6F8A4E","#4E6B3A"]:["#5B7F52","#4C6648","#344B33"];
   var i,xs=[18,44,70,96,350,372,394,330];
   for(i=0;i<xs.length;i++){
     var hh=26+((i*7)%5)*4,yy=126+(i%3)*2;
@@ -144,7 +144,7 @@ function medal(on,kind){
     time:'<circle cx="20" cy="21" r="8.5" fill="none" stroke-width="2.2"/><path d="M20 21v-5M17 9.5h6" fill="none" stroke-width="2.2" stroke-linecap="round"/>',
     rhythm:'<path d="M9 22h5l3-7 5 13 3-6h6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
     learn:'<path d="M10 13c4-2 7-2 10 1 3-3 6-3 10-1v14c-4-2-7-2-10 1-3-3-6-3-10-1Z" fill="none" stroke-width="2" stroke-linejoin="round"/>'}[kind]||"";
-  var bg=on?"#3F5A3E":"#F3EFE4",fg=on?"#fff":"#9A9F94";
+  var bg=on?"#5B7F52":"#F3EFE4",fg=on?"#fff":"#9A9F94";
   return '<svg class="medal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="'+bg+'"'+(on?'':' stroke="#D2CAB8" stroke-dasharray="3 3"')+'/><g stroke="'+fg+'" fill="'+fg+'">'+ic+'</g></svg>';
 }
 
