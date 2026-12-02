@@ -1,13 +1,13 @@
 {
-  "name": "INWARD · путь к истокам",
+  "name": "INWARD",
   "short_name": "INWARD",
-  "description": "Игра-трекер для бренда INWARD",
+  "description": "Рабочее пространство бренда INWARD: план, задачи дня, фокус-таймер, записи и разборы",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ECE7D5",
-  "theme_color": "#2D4A3C",
+  "background_color": "#F9F6EE",
+  "theme_color": "#F9F6EE",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

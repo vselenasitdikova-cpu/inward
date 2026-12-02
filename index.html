@@ -3,249 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>INWARD · путь к истокам</title>
-<meta name="description" content="Игра-трекер для бренда INWARD: план, задачи, таймер, итоги и награды.">
-<meta name="theme-color" content="#2D4A3C">
+<title>INWARD</title>
+<meta name="description" content="Рабочее пространство бренда INWARD: план, задачи дня, фокус-таймер, записи и разборы.">
+<meta name="theme-color" content="#F9F6EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="INWARD">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css?v=5">
+<link rel="stylesheet" href="css/app.css?v=20">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>INWARD<small>путь к истокам</small></h1>
-    <button class="coins" id="coins" data-tab="awards" aria-label="Уровень и награды"></button>
+<div class="app">
+  <aside class="side" aria-label="Навигация">
+    <div class="brand" id="brandSide"></div>
+    <nav id="sideNav"></nav>
+    <div class="foot" id="sideFoot"></div>
+  </aside>
+  <header class="topbar">
+    <div class="brand" id="brandTop"></div>
+    <div class="grow"></div>
+    <span id="topSync"></span>
+    <button class="iconbtn" data-act="go" data-tab="settings" aria-label="Настройки" id="topGear"></button>
   </header>
-
-  <div class="scenebox">
-  <div class="scene" id="scene" data-s="0" data-st="parked" data-pose="mug">
-    <svg viewBox="0 -40 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Девушка и кот: привал у костра или дорога в фургоне">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".55" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky3)"/></linearGradient>
-        <radialGradient id="glow"><stop offset="0" style="stop-color:var(--glow);stop-opacity:.95"/><stop offset=".25" style="stop-color:var(--glow);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
-        <radialGradient id="fireglow"><stop offset="0" stop-color="#E7B46A" stop-opacity=".6"/><stop offset=".4" stop-color="#D9964F" stop-opacity=".22"/><stop offset="1" stop-color="#D9964F" stop-opacity="0"/></radialGradient>
-        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DABAA"/><stop offset="1" stop-color="#587878"/></linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".2"/></linearGradient>
-        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF4D6" stop-opacity=".42"/><stop offset=".35" stop-color="#FFF1CC" stop-opacity=".16"/><stop offset="1" stop-color="#FFF1CC" stop-opacity="0"/></linearGradient><radialGradient id="beamPool"><stop offset="0" stop-color="#FFF1CC" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1CC" stop-opacity="0"/></radialGradient><filter id="softb" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
-        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--water)"/><stop offset="1" style="stop-color:var(--water);stop-opacity:.6"/></linearGradient>
-        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
-        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky3);stop-opacity:0"/><stop offset="1" style="stop-color:var(--sky3);stop-opacity:.6"/></linearGradient>
-        <linearGradient id="fogg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6ECEA" stop-opacity="0"/><stop offset=".7" stop-color="#E6ECEA" stop-opacity=".55"/><stop offset="1" stop-color="#E6ECEA" stop-opacity=".7"/></linearGradient>
-        <linearGradient id="jk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9AF88"/><stop offset=".55" stop-color="#D3C9A4"/><stop offset="1" stop-color="#E2D8B4"/></linearGradient>
-        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D4A280"/><stop offset=".6" stop-color="#E6BE9C"/><stop offset="1" stop-color="#F0CBA8"/></linearGradient>
-        <clipPath id="cpD"><path d="M79 8H88L99.5 24.5H79Z"/></clipPath>
-        <g id="pine"><rect x="-1.1" y="-5" width="2.2" height="6.4" fill="#3E3022"/><path d="M0 -35L5.4 -25H2.8L7.8 -15.5H3.6L9.6 -5.4H-9.6L-3.6 -15.5H-7.8L-2.8 -25H-5.4Z" style="fill:var(--tree)"/><path d="M0 -35L5.4 -25H2.8L7.8 -15.5H3.6L9.6 -5.4H0Z" fill="#000" opacity=".17"/><path d="M0 -35L-5.4 -25H-2.8L-7.8 -15.5H-3.6L-9.6 -5.4H-4Z" fill="#fff" opacity=".07"/><path d="M0 -35L-3.4 -29.4L-1.6 -30.2L0 -27.4L1.6 -30.2L3.4 -29.4ZM-5.4 -25L-3.8 -21.8L-2.4 -22.8L-.8 -20.6L.8 -22.8L2.4 -22.2L3.8 -21.8L5.4 -25ZM-7.8 -15.5L-6 -12.4L-4 -13.4L-2 -11L0 -13.4L2 -11.4L4 -13.4L6 -12.4L7.8 -15.5Z" fill="#F4F7F5" style="opacity:var(--snow)"/></g>
-        <g id="rtree"><path d="M-1.5 3L-1 -9H1L1.5 3Z" fill="#4A3826"/><circle cx="-4.2" cy="-14" r="7.6" style="fill:var(--leaf)"/><circle cx="4.6" cy="-14.6" r="7.2" style="fill:var(--leaf)"/><circle cx="0" cy="-19.4" r="7.6" style="fill:var(--leaf)"/><circle cx="-2.8" cy="-21" r="4.6" fill="#fff" opacity=".14"/><path d="M-10.5 -11Q0 -3.5 10.5 -11Q8 -7 0 -6Q-8 -7 -10.5 -11Z" fill="#000" opacity=".15"/></g>
-        <g id="birch"><path d="M-1.3 3L-.9 -23H.9L1.3 3Z" fill="#E9E8E0"/><path d="M-1 -4h1.4M.1 -9h1.1M-.9 -14h1.2M0 -19h1" stroke="#2B2B26" stroke-width=".7"/><path d="M0 -9L4.4 -13.6" stroke="#E9E8E0" stroke-width=".9" stroke-linecap="round"/><circle cx="-2.4" cy="-25" r="5.6" style="fill:var(--leaf)" opacity=".94"/><circle cx="3.2" cy="-23" r="5.2" style="fill:var(--leaf)" opacity=".94"/><circle cx="0" cy="-29" r="5.2" style="fill:var(--leaf)"/><circle cx="-1.6" cy="-30" r="2.8" fill="#fff" opacity=".16"/></g>
-        <g id="rock"><path d="M-9 0L-7 -6.4L-2 -9.6L4.6 -8L9.4 -2.6L10.4 0Z" fill="#8F958F"/><path d="M-2 -9.6L4.6 -8L9.4 -2.6L10.4 0L1 0Z" fill="#000" opacity=".14"/><path d="M-7 -6.4L-2 -9.6L1 -5Z" fill="#fff" opacity=".14"/></g>
-        <!-- ===== риг героини и кота: части одной картинки ===== -->
-        <clipPath id="cHead" clipPathUnits="userSpaceOnUse"><path d="M10 0H104V46L92 54L80 60L68 63L52 64L30 66L10 60Z"/></clipPath>
-        <clipPath id="cArm" clipPathUnits="userSpaceOnUse"><path d="M96 50H132V88L120 96L110 106L94 108L84 100L90 84L96 70Z"/></clipPath>
-        <mask id="mGirl" maskUnits="userSpaceOnUse" x="0" y="0" width="197" height="225"><rect width="197" height="225" fill="#fff"/><path d="M10 0H104V46L92 54L80 60L68 63L52 64L30 66L10 60ZM96 50H132V88L120 96L110 106L94 108L84 100L90 84L96 70Z" fill="#000"/></mask>
-        <clipPath id="cCatHead" clipPathUnits="userSpaceOnUse"><path d="M8 0H92V40L80 46L62 49H38L20 46L8 40Z"/></clipPath>
-        <clipPath id="cTail" clipPathUnits="userSpaceOnUse"><path d="M84 108H114V146H80V126Z"/></clipPath>
-        <mask id="mCat" maskUnits="userSpaceOnUse" x="0" y="0" width="114" height="146"><rect width="114" height="146" fill="#fff"/><path d="M8 0H92V40L80 46L62 49H38L20 46L8 40ZM84 108H114V146H80V126Z" fill="#000"/></mask>
-        <!-- ===== привал: материалы ===== -->
-        <filter id="stk" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius=".55" result="d"/><feGaussianBlur in="d" stdDeviation=".55" result="sb"/><feOffset in="sb" dx=".35" dy=".6" result="so"/><feComponentTransfer in="so" result="sh"><feFuncA type="linear" slope=".3"/></feComponentTransfer><feFlood flood-color="#FBF6EA" result="w"/><feComposite in="w" in2="d" operator="in" result="b"/><feMerge><feMergeNode in="sh"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B07A5C"/><stop offset=".45" stop-color="#DDAE8C"/><stop offset=".85" stop-color="#EFC7A5"/><stop offset="1" stop-color="#F6D2B0"/></linearGradient>
-        <linearGradient id="swG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C9270"/><stop offset=".35" stop-color="#C9BF9C"/><stop offset=".8" stop-color="#E4DBBB"/><stop offset="1" stop-color="#EFE3C0"/></linearGradient>
-        <linearGradient id="trG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6342"/><stop offset=".5" stop-color="#4B4F35"/><stop offset="1" stop-color="#383B29"/></linearGradient>
-        <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A342A"/><stop offset=".5" stop-color="#2E211B"/><stop offset="1" stop-color="#241A15"/></linearGradient>
-        <linearGradient id="bootG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A3020"/><stop offset=".7" stop-color="#6A4529"/><stop offset="1" stop-color="#7E5433"/></linearGradient>
-        <linearGradient id="mugG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E3E22"/><stop offset=".4" stop-color="#B5532F"/><stop offset=".8" stop-color="#C9673F"/><stop offset="1" stop-color="#E08A55"/></linearGradient>
-        <linearGradient id="catG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E7A35A"/><stop offset=".5" stop-color="#CC873F"/><stop offset="1" stop-color="#A9632A"/></linearGradient>
-        <linearGradient id="tentG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9CCAE"/><stop offset=".6" stop-color="#EADFC6"/><stop offset="1" stop-color="#F2E9D4"/></linearGradient>
-        <linearGradient id="logG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E5A37"/><stop offset=".45" stop-color="#5E4026"/><stop offset="1" stop-color="#3E2A19"/></linearGradient>
-        <linearGradient id="packG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E6B6E"/><stop offset=".7" stop-color="#6D8C8F"/><stop offset="1" stop-color="#83A2A4"/></linearGradient>
-        <radialGradient id="flameO" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#D99A4A"/><stop offset=".6" stop-color="#B9652C"/><stop offset="1" stop-color="#9A4C25"/></radialGradient>
-        <radialGradient id="flameM" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#EAC983"/><stop offset=".7" stop-color="#D6A44A"/><stop offset="1" stop-color="#C47F38"/></radialGradient>
-        <radialGradient id="flameI" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#F7EED6"/><stop offset=".5" stop-color="#F0DDAA"/><stop offset="1" stop-color="#E3BE72"/></radialGradient>
-        <radialGradient id="emberG"><stop offset="0" stop-color="#EFD49A"/><stop offset=".45" stop-color="#C77A3A"/><stop offset="1" stop-color="#6E3A1E"/></radialGradient>
-        <radialGradient id="poolG"><stop offset="0" stop-color="#E2B067" stop-opacity=".45"/><stop offset=".5" stop-color="#D69A55" stop-opacity=".16"/><stop offset="1" stop-color="#D69A55" stop-opacity="0"/></radialGradient>
-        <radialGradient id="lampG"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
-        <pattern id="knit" width="1.6" height="1.5" patternUnits="userSpaceOnUse"><path d="M0 0L.8 1L1.6 0" fill="none" stroke="#8C8262" stroke-width=".26" opacity=".32"/></pattern>
-        <pattern id="knitC" width="3.2" height="2.2" patternUnits="userSpaceOnUse"><path d="M.2 0Q1.6 1.1 .2 2.2M3 0Q1.6 1.1 3 2.2" fill="none" stroke="#8C8262" stroke-width=".3" opacity=".4"/></pattern>
-        <g id="tuft"><path d="M-3 0C-3.4 -3 -4.6 -5.4 -6 -7C-3.6 -5.6 -2 -3 -1.4 0ZM-1 0C-1 -4 -.4 -7 .8 -9.6C.6 -6.4 .6 -3 .8 0ZM.6 0C1.6 -3 3.4 -5 5.6 -6.4C3.8 -4.2 2.6 -2 2.4 0Z" style="fill:var(--grass)"/><path d="M-3 0C-3.4 -3 -4.6 -5.4 -6 -7C-3.6 -5.6 -2 -3 -1.4 0ZM.6 0C1.6 -3 3.4 -5 5.6 -6.4C3.8 -4.2 2.6 -2 2.4 0Z" fill="#000" opacity=".22"/></g>
-      </defs>
-      <rect x="0" y="-40" width="400" height="230" fill="url(#sky)"/>
-      <g class="stars" id="stars"><circle cx="30" cy="-20" r=".9"/><circle cx="82" cy="12" r=".7" style="animation-delay:-1s"/><circle cx="140" cy="-30" r="1"/><circle cx="205" cy="5" r=".8" style="animation-delay:-2s"/><circle cx="262" cy="-24" r=".9"/><circle cx="352" cy="22" r=".7" style="animation-delay:-1.4s"/><circle cx="376" cy="-12" r="1"/><circle cx="112" cy="32" r=".6"/><circle cx="60" cy="-4" r=".8"/><circle cx="180" cy="-8" r=".7" style="animation-delay:-.6s"/><circle cx="300" cy="-34" r=".8"/><circle cx="238" cy="26" r=".6"/></g>
-      <circle id="glowC" cx="315" cy="40" r="52" fill="url(#glow)"/><circle id="bodyC" cx="315" cy="40" r="11" style="fill:var(--glow)"/>
-      <g class="cloud"><ellipse cx="0" cy="12" rx="30" ry="6" fill="#fff" opacity=".35"/><ellipse cx="14" cy="7" rx="16" ry="7" fill="#fff" opacity=".35"/><ellipse cx="-16" cy="8" rx="12" ry="5" fill="#fff" opacity=".3"/></g>
-      <g id="farG"><g id="farT"></g></g>
-      <rect x="0" y="80" width="400" height="70" fill="url(#mist)"/>
-      <g id="midG"><g id="midT"></g></g>
-      <rect y="132" width="400" height="16" fill="url(#water)" style="opacity:var(--lake)"/>
-      <g style="opacity:var(--lake)"><rect class="shim" x="40" y="136" width="60" height="1.2" fill="#fff" opacity=".5"/><rect class="shim" x="210" y="140" width="80" height="1.2" fill="#fff" opacity=".5" style="animation-delay:-1.4s"/></g>
-      <rect y="146" width="400" height="8" style="fill:var(--grass)"/>
-      <rect y="152" width="400" height="38" style="fill:var(--road)"/>
-      <rect y="153" width="400" height="1.4" fill="#F3F1E4" opacity=".45"/>
-      <rect y="187" width="400" height="1.4" fill="#F3F1E4" opacity=".3"/>
-      <g id="dashG"><g id="dashT"></g></g>
-      <g id="nearG"><g id="nearT"></g></g>
-
-      <g id="campW" transform="translate(0 -4)">
-        <g class="clearing"><ellipse cx="192" cy="176" rx="230" ry="26" style="fill:var(--grass)"/><ellipse cx="192" cy="176" rx="230" ry="26" fill="#000" opacity=".12"/><ellipse cx="192" cy="174" rx="212" ry="20" style="fill:var(--grass)" opacity=".85"/><ellipse cx="200" cy="170" rx="150" ry="11" fill="#000" opacity=".06"/></g>
-        <g class="firepool" id="poolArt" style="opacity:var(--fire)"><ellipse cx="236" cy="166" rx="78" ry="13" fill="url(#poolG)"/></g>
-
-        <!-- палатка -->
-        <g class="tent">
-          <ellipse cx="141" cy="158" rx="30" ry="3" fill="#000" opacity=".22"/>
-          <path d="M139 127L139 125.6" stroke="#5E4026" stroke-width="1.1" stroke-linecap="round"/>
-          <path d="M139 127L118 157" stroke="#C7BB97" stroke-width=".35" opacity=".8"/><path d="M139 127L106 158" stroke="#C7BB97" stroke-width=".3" opacity=".6"/>
-          <path d="M139 127L163 157H172L146.5 128.6Z" fill="#C4B795"/>
-          <path d="M139 127L163 157H172L146.5 128.6Z" fill="url(#knit)" opacity=".25"/>
-          <path d="M139 127L115 157H163Z" fill="url(#tentG)"/>
-          <path d="M139 127L115 157H163Z" fill="url(#knit)" opacity=".2"/>
-          <path d="M139 127L131.4 157H146.6Z" fill="#55552E"/>
-          <path d="M139 127L131.4 157H146.6Z" fill="#FFCF7A" style="opacity:var(--wglow)"/>
-          <path d="M139 131L135 156" stroke="#FFE7AE" stroke-width=".5" style="opacity:var(--wglow)"/>
-          <path d="M139 127L131.4 157L127.6 157Q133 140 139 127Z" fill="#CFC39E"/><path d="M139 127L146.6 157L150.6 157Q145 140 139 127Z" fill="#E6DCBA"/>
-          <path d="M127.8 156.6Q131 150 132.6 146" stroke="#9C9070" stroke-width=".4" fill="none"/><path d="M150.4 156.6Q147 150 145.6 146" stroke="#B5AA86" stroke-width=".4" fill="none"/>
-          <path d="M139 127L115 157M139 127L163 157" stroke="#8F8463" stroke-width=".5" fill="none"/>
-          <path d="M120 151L158 151" stroke="#BDB18D" stroke-width=".35" stroke-dasharray="1.2 1.2" opacity=".7"/>
-          <path d="M139 127L163 157H172L146.5 128.6Z" fill="#fff" style="opacity:calc(var(--snow)*.55)"/><path d="M139 127L128 141L134 139L139 133L144 139L150 141Z" fill="#F4F7F5" style="opacity:var(--snow)"/>
-          <g fill="#6B5B45"><rect x="117.4" y="156" width=".7" height="2.6"/><rect x="170.6" y="156" width=".7" height="2.6"/><rect x="105.6" y="157" width=".7" height="2.4"/></g>
-        </g>
-
-        <!-- фонарь на палке -->
-        <g class="lamp" transform="translate(-10 0)">
-          <circle cx="189" cy="137" r="16" fill="url(#lampG)" style="opacity:var(--wglow)"/>
-          <path d="M186 162V131.5Q186 130 187.5 130H189" stroke="#5E4026" stroke-width="1" fill="none" stroke-linecap="round"/>
-          <path d="M189 130V132.6" stroke="#2E2A24" stroke-width=".35"/>
-          <g class="swing"><path d="M187.6 133h2.8l.4 1.2h-3.6Z" fill="#2E3A36"/><rect x="187.6" y="134.2" width="2.8" height="4.2" rx=".6" fill="#FFE3A0" opacity=".55"/><rect x="187.6" y="134.2" width="2.8" height="4.2" rx=".6" fill="#FFF3C4" style="opacity:var(--wglow)"/><path d="M187.6 134.2v4.2M190.4 134.2v4.2" stroke="#2E3A36" stroke-width=".4"/><path d="M187.3 138.4h3.4l-.4 .8h-2.6Z" fill="#2E3A36"/></g>
-        </g>
-
-        <!-- костёр: свет -->
-        <circle id="fireG" cx="250" cy="155" r="48" fill="url(#fireglow)"/>
-
-        <!-- костёр -->
-        <g class="fire" id="fireArt">
-          <ellipse cx="250" cy="163.6" rx="16" ry="2.4" fill="#3A3420" opacity=".22"/>
-          <g>
-            <g id="fStones"><ellipse cx="237.6" cy="161.4" rx="3.6" ry="2.4" fill="#8F8B76"/><ellipse cx="243" cy="163.2" rx="3.8" ry="2.4" fill="#9C9883"/><ellipse cx="250" cy="163.8" rx="3.8" ry="2.4" fill="#8F8B76"/><ellipse cx="257" cy="163.2" rx="3.8" ry="2.4" fill="#9C9883"/><ellipse cx="262.4" cy="161.4" rx="3.6" ry="2.4" fill="#8F8B76"/>
-              <g fill="#B5B19A"><ellipse cx="237" cy="160.4" rx="2" ry=".7"/><ellipse cx="242.4" cy="162.2" rx="2.1" ry=".7"/><ellipse cx="249.4" cy="162.8" rx="2.1" ry=".7"/><ellipse cx="256.4" cy="162.2" rx="2.1" ry=".7"/><ellipse cx="261.8" cy="160.4" rx="2" ry=".7"/></g></g>
-            <g id="fLogs"><path d="M239.6 161.8L258.2 152.6" stroke="#6B4A2E" stroke-width="3.6" stroke-linecap="round"/><path d="M260.4 161.8L241.8 152.6" stroke="#5A3D25" stroke-width="3.6" stroke-linecap="round"/>
-              <path d="M241 160.4L256.6 152.8" stroke="#8A6440" stroke-width=".7" stroke-linecap="round" opacity=".8"/><path d="M259 160.4L243.4 152.8" stroke="#7A5634" stroke-width=".7" stroke-linecap="round" opacity=".8"/>
-              <ellipse cx="258.4" cy="152.5" rx="1.9" ry="1.8" fill="#D9B98C"/><circle cx="258.4" cy="152.5" r=".8" fill="none" stroke="#A9835A" stroke-width=".35"/><ellipse cx="241.6" cy="152.5" rx="1.9" ry="1.8" fill="#CFAE80"/><circle cx="241.6" cy="152.5" r=".8" fill="none" stroke="#A07A50" stroke-width=".35"/></g>
-            <g id="fFlames">
-              <path class="flame" d="M250 159.8C243.2 158.6 241.8 153 244.6 148.2C245.4 150.8 246.6 151.4 247 149.6C246.8 145.6 248.6 141.6 251.6 139.4C251.2 142.6 252.6 145.4 254.6 146.6C254.8 145 255.8 144 257 143.6C256.4 146.4 258.6 150 258.4 153.4C258.2 157.4 255 159.8 250 159.8Z" fill="#B3632A"/>
-              <path class="flame b" d="M250 159.6C245.8 158.8 245 155 246.8 151.6C247.6 153.2 248.4 153.4 248.6 152C248.6 149 250 146.4 252 145C251.8 147.4 253 149.4 254.4 150.4C255.4 152.6 255.4 156 253.6 158C252.8 159 251.4 159.6 250 159.6Z" fill="#D6A44A"/>
-              <path class="flame e" d="M250.2 159.4C247.8 159 247.4 156.8 248.4 155C249 155.8 249.6 155.8 249.8 155C250 153.4 250.8 152 251.8 151.4C251.8 153 252.8 154.4 253 155.8C253.2 157.8 252 159.4 250.2 159.4Z" fill="#F3E6C4"/>
-            </g>
-            <g id="fSnow" display="none" fill="#FBF8F0"><path d="M234.6 160.4Q237.6 158.2 240.6 160.4Q237.6 159.6 234.6 160.4Z"/><path d="M239.6 162.2Q243 160 246.6 162.2Q243 161.4 239.6 162.2Z"/><path d="M253.4 162.2Q257 160 260.4 162.2Q257 161.4 253.4 162.2Z"/><path d="M259.4 160.4Q262.4 158.2 265.4 160.4Q262.4 159.6 259.4 160.4Z"/><ellipse cx="241.6" cy="151.2" rx="1.8" ry=".7"/><ellipse cx="258.4" cy="151.2" rx="1.8" ry=".7"/></g>
-          </g>
-          <g id="fSparks"><circle class="spark" cx="249" cy="146" r=".6"/><circle class="spark" cx="252" cy="148" r=".5" style="animation-delay:-.7s"/><circle class="spark s2" cx="247" cy="149" r=".45" style="animation-delay:-1.4s"/><circle class="spark s2" cx="253" cy="145" r=".45" style="animation-delay:-2s"/></g>
-          <g id="fSmoke"><path class="smoke" d="M251 140Q255 133 251 126"/><path class="smoke" d="M249 140Q245 132 250 124" style="animation-delay:-2.1s"/></g>
-          <g id="fRain" display="none"><path class="puff" d="M246 152q-2 -2.4 0 -4.6t0 -4.6"/><path class="puff" d="M254 152q2 -2.4 0 -4.6t0 -4.6" style="animation-delay:-.9s"/><path class="puff" d="M250 150q-1.6 -2.4 0 -4.6t0 -4.6" style="animation-delay:-1.7s"/>
-            <g fill="#D3E3EA"><circle class="sizzle" cx="244" cy="158" r=".4"/><circle class="sizzle" cx="256" cy="158.6" r=".4" style="animation-delay:-.4s"/><circle class="sizzle" cx="250.6" cy="157" r=".35" style="animation-delay:-.8s"/></g></g>
-        </g>
-
-        <g id="campFigs">
-          <!-- героиня: стикеры из листа персонажей -->
-          <g class="pose p-mug"><ellipse cx="206" cy="165.4" rx="21" ry="1.8" fill="#3A3420" opacity=".25"/>
-            <g transform="translate(185 119) scale(.20457)"><g id="rGirl">
-              <ellipse cx="40" cy="60" rx="26" ry="8" fill="#4A3020"/><ellipse cx="72" cy="66" rx="7" ry="6" fill="#D9A27E"/><ellipse cx="96" cy="100" rx="12" ry="9" fill="#EFE3CC"/>
-              <image href="img/sitmug.webp" width="197" height="225" mask="url(#mGirl)"/>
-              <g id="rArm"><image href="img/sitmug.webp" width="197" height="225" clip-path="url(#cArm)"/></g>
-              <g id="rHead"><image href="img/sitmug.webp" width="197" height="225" clip-path="url(#cHead)"/></g>
-            </g></g>
-            <path class="steam2" d="M207.6 128.6q1.6 -2.6 0 -5.2t0 -5.2"/><path class="steam2" d="M210 128.4q1.6 -2.6 0 -5.2t0 -5.2" style="animation-delay:-1.4s"/></g>
-          <g class="pose p-note"><ellipse cx="205" cy="165.4" rx="20" ry="1.8" fill="#3A3420" opacity=".25"/>
-            <g class="breathe"><image href="img/crouch.webp" x="186" y="127" width="37.8" height="38"/></g>
-            <g class="hearts"><path d="M219 128.5c-.9-1.2-2.6-.3-1.6 1l1.6 1.6 1.6-1.6c1-1.3-.7-2.2-1.6-1Z" fill="#B4632A"/></g></g>
-          <g class="pose p-sleep"><ellipse cx="204" cy="165.4" rx="23" ry="1.8" fill="#3A3420" opacity=".25"/>
-            <g class="breathe"><image href="img/sleep.webp" x="182" y="138" width="43" height="27"/></g>
-            <g class="zzz" font-family="Source Serif 4,Georgia,serif" font-weight="700" fill="#55552E"><text x="214" y="137" font-size="4">z</text><text x="217.5" y="133" font-size="5" style="animation-delay:-.9s">z</text><text x="221.5" y="128.4" font-size="6" style="animation-delay:-1.8s">Z</text></g></g>
-          <!-- кот -->
-          <g class="cat c-front"><ellipse cx="270" cy="165.4" rx="8" ry="1.2" fill="#3A3420" opacity=".22"/><g transform="translate(263.2 148) scale(.11644)"><g id="rCat">
-              <ellipse cx="50" cy="47" rx="22" ry="6" fill="#F1E2C8"/>
-              <image href="img/cat_front.webp" width="114" height="146" mask="url(#mCat)"/>
-              <g id="rCatTail"><image href="img/cat_front.webp" width="114" height="146" clip-path="url(#cTail)"/></g>
-              <g id="rCatHead"><image href="img/cat_front.webp" width="114" height="146" clip-path="url(#cCatHead)"/></g>
-            </g></g></g>
-          <g class="cat c-stretch"><ellipse cx="270" cy="165.4" rx="11" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_stretch.webp" x="258" y="152.5" width="23.5" height="12.5"/></g>
-          <g class="cat c-sleep"><ellipse cx="271" cy="165.4" rx="9" ry="1.2" fill="#3A3420" opacity=".22"/><image href="img/cat_sleep.webp" x="262" y="154" width="18.4" height="11"/></g>
-        </g>
-
-        <!-- трава и светлячки -->
-        <g class="tufts"><use href="#tuft" class="sway" x="160" y="169"/><use href="#tuft" class="sway" x="186" y="171" style="animation-delay:-1.2s"/><use href="#tuft" class="sway" x="232" y="170" style="animation-delay:-.6s"/><use href="#tuft" class="sway" x="282" y="168" style="animation-delay:-2s"/><use href="#tuft" class="sway" x="300" y="171" style="animation-delay:-.9s"/><use href="#tuft" class="sway" x="128" y="167" style="animation-delay:-1.6s"/><use href="#tuft" class="sway" x="214" y="172.4" style="animation-delay:-2.4s"/></g>
-        <g style="opacity:var(--flowerop)"><g fill="var(--flower)"><circle cx="164" cy="166.6" r="1"/><circle cx="229" cy="167.6" r=".9"/><circle cx="286" cy="165.6" r="1"/><circle cx="303" cy="168.6" r=".9"/></g><g fill="#F2B8C2"><circle cx="190" cy="168.8" r=".9"/><circle cx="279" cy="168" r=".8"/></g></g>
-        <g class="flies" style="opacity:var(--stars)"><circle class="fly" cx="150" cy="140" r=".8"/><circle class="fly" cx="176" cy="128" r=".7" style="animation-delay:-2s"/><circle class="fly" cx="226" cy="134" r=".7" style="animation-delay:-4s"/><circle class="fly" cx="290" cy="140" r=".8" style="animation-delay:-1s"/><circle class="fly" cx="306" cy="128" r=".6" style="animation-delay:-3s"/><circle class="fly" cx="120" cy="132" r=".7" style="animation-delay:-5s"/></g>
-      </g>
-
-      <g class="vanpos" transform="translate(10 107)">
-        <ellipse cx="62" cy="56" rx="64" ry="4" fill="#000" opacity=".3"/>
-        <g class="van">
-          <g class="dust"><circle class="dst" cx="3" cy="52" r="3"/><circle class="dst" cx="3" cy="52" r="3" style="animation-delay:-.5s"/><circle class="dst" cx="3" cy="52" r="3" style="animation-delay:-.95s"/></g>
-          <rect x="14" y="-2" width="62" height="2" fill="#2B3A38"/><rect x="18" y="-2" width="2" height="4" fill="#2B3A38"/><rect x="44" y="-2" width="2" height="4" fill="#2B3A38"/><rect x="70" y="-2" width="2" height="4" fill="#2B3A38"/>
-          <rect x="20" y="-10" width="30" height="8" rx="3" fill="#8A5F36"/><path d="M28 -10V-2M42 -10V-2" stroke="#5E3F22" stroke-width="1"/>
-          <rect x="53" y="-8" width="15" height="6" rx="3" fill="#BEB692"/><path d="M57 -8V-2M61 -8V-2" stroke="#8A8566" stroke-width=".8"/>
-          <path d="M4 8Q4 2 10 2H76Q84 2 90 10L102 25Q116 27 118 34V46H4Z" fill="url(#body)"/>
-          <path d="M4 34H118V46H4Z" fill="#3E5C5C"/><rect x="4" y="33" width="114" height="1.8" fill="#BEB692"/>
-          <path d="M11 3H76" stroke="#CFE0DC" stroke-width="1" opacity=".6" fill="none"/>
-          <path d="M45 4V44M75 4V44" stroke="#223230" stroke-width=".9" opacity=".5" fill="none"/><rect x="66" y="29" width="6" height="1.8" rx=".9" fill="#223230" opacity=".7"/>
-          <rect x="14" y="9" width="28" height="17" rx="3" fill="#F0DDAA"/>
-          <ellipse cx="28" cy="27" rx="12" ry="3" fill="#D8B070" opacity=".5"/>
-          <g class="inside"><image href="img/cat_side.webp" x="22" y="10.6" width="10.2" height="15.6"/></g>
-          <rect x="14" y="9" width="28" height="17" rx="3" fill="url(#glass)"/><rect x="14" y="9" width="28" height="17" rx="3" fill="none" stroke="#223230" stroke-width="1.2"/>
-          <rect x="49" y="9" width="23" height="17" rx="3" fill="#E6CF9C"/>
-          <path d="M60 9V13" stroke="#223230" stroke-width=".7"/><path d="M55 22Q56 15 60 14Q64 15 65 22Z" fill="#5E7A4A"/><path d="M57 22Q58 17 60 17Q62 17 63 22Z" fill="#7E9A5E"/><rect x="56" y="21.5" width="8" height="4.5" rx="1" fill="#8A5F36"/>
-          <rect x="49" y="9" width="23" height="17" rx="3" fill="url(#glass)"/><rect x="49" y="9" width="23" height="17" rx="3" fill="none" stroke="#223230" stroke-width="1.2"/>
-          <path d="M79 8H88L99.5 24.5H79Z" fill="#E9D9AE"/>
-          <g clip-path="url(#cpD)" class="inside"><path d="M80 26Q81 20.6 86.6 20.6Q92 20.6 93 26Z" fill="#F0E6D2"/><image href="img/head1.webp" x="79.6" y="9" width="14" height="13.8"/><ellipse cx="95" cy="22" rx="1.6" ry="5" fill="none" stroke="#223230" stroke-width="1.2"/></g>
-          <path d="M79 8H88L99.5 24.5H79Z" fill="url(#glass)"/><path d="M79 8H88L99.5 24.5H79Z" fill="none" stroke="#223230" stroke-width="1.2" stroke-linejoin="round"/>
-          <g transform="translate(60 37.5) scale(.75)"><path d="M0 0C3-4 8-2 8 3C8 9 1 10-2 6C-5 2-2-2 1-1C3 0 3 3 1.5 3.5" stroke="#BEB692" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
-          <path d="M111 40H119V44.5Q119 46 117.5 46H111Z" fill="#223230"/>
-          <ellipse cx="115.6" cy="31.2" rx="3" ry="2.2" fill="#F6EDC0"/><rect x="2.5" y="28" width="2.6" height="6" rx="1" fill="#B5532F"/>
-          <path d="M13 46A13 13 0 0 1 39 46Z" fill="#1B2321"/><path d="M79 46A13 13 0 0 1 105 46Z" fill="#1B2321"/>
-          <g transform="translate(26 46)"><circle r="9.5" fill="#262B29"/><circle r="9.5" fill="none" stroke="#3B4340" stroke-width="1.2"/><g class="wheel"><circle r="5.3" fill="#C4CDCA"/><path d="M0-4.7V4.7M-4.7 0H4.7M-3.3-3.3L3.3 3.3M-3.3 3.3L3.3-3.3" stroke="#2B3A38" stroke-width=".9"/><circle r="1.4" fill="#2B3A38"/></g></g>
-          <g transform="translate(92 46)"><circle r="9.5" fill="#262B29"/><circle r="9.5" fill="none" stroke="#3B4340" stroke-width="1.2"/><g class="wheel"><circle r="5.3" fill="#C4CDCA"/><path d="M0-4.7V4.7M-4.7 0H4.7M-3.3-3.3L3.3 3.3M-3.3 3.3L3.3-3.3" stroke="#2B3A38" stroke-width=".9"/><circle r="1.4" fill="#2B3A38"/></g></g>
-        </g>
-      </g>
-      <g id="parts"></g>
-
-      <g class="wx" id="wxCloudy"><rect x="0" y="-40" width="400" height="230" fill="#6B7B82" opacity=".28"/><g class="cloud"><ellipse cx="0" cy="0" rx="46" ry="11" fill="#7C8A90" opacity=".7"/><ellipse cx="22" cy="-8" rx="26" ry="11" fill="#7C8A90" opacity=".7"/></g><g class="cloud" style="animation-duration:110s;animation-delay:-50s"><ellipse cx="0" cy="22" rx="52" ry="12" fill="#86949A" opacity=".65"/><ellipse cx="-24" cy="14" rx="26" ry="11" fill="#86949A" opacity=".65"/></g></g>
-      <g class="wx" id="wxRain"><rect x="0" y="-40" width="400" height="230" fill="#4F5F68" opacity=".3"/><g id="rainL"></g></g>
-      <g class="wx" id="wxSnow"><rect x="0" y="-40" width="400" height="230" fill="#8FA3AD" opacity=".16"/><g id="snowL"></g></g>
-      <g class="wx" id="wxFog"><rect x="0" y="40" width="400" height="150" fill="url(#fogg)"/><g class="fogd"><ellipse cx="120" cy="140" rx="120" ry="18" fill="#E6ECEA" opacity=".35"/><ellipse cx="300" cy="120" rx="100" ry="14" fill="#E6ECEA" opacity=".3"/></g></g>
-      <rect id="warmT" x="0" y="-40" width="400" height="230" fill="#E8884A" opacity="0"/>
-      <rect id="nightT" x="0" y="-40" width="400" height="230" fill="#0A1830" opacity="0"/>
-      <rect y="120" width="400" height="70" fill="url(#shade)" opacity=".5"/>
-      <g class="vanpos" transform="translate(10 107)" style="pointer-events:none">
-        <path d="M117.6 30.2L178 24.6Q186 33.4 178 42.4L117.6 32.6Z" fill="url(#beam)" filter="url(#softb)" style="opacity:calc(var(--beam)*.55)"/><ellipse cx="150" cy="54.6" rx="32" ry="2.6" fill="url(#beamPool)" style="opacity:calc(var(--beam)*.45)"/>
-        <circle cx="116" cy="31.2" r="4" fill="#FFF3D2" filter="url(#softb)" style="opacity:calc(var(--beam)*.5)"/><ellipse cx="115.6" cy="31.2" rx="2.6" ry="1.9" fill="#FFF8E4" style="opacity:var(--beam)"/>
-        <g style="opacity:var(--wglow)"><rect x="14" y="9" width="28" height="17" rx="3" fill="#FFD98A" opacity=".28"/><rect x="49" y="9" width="23" height="17" rx="3" fill="#FFD98A" opacity=".32"/><path d="M79 8H88L99.5 24.5H79Z" fill="#FFD98A" opacity=".25"/></g>
-      </g>
-      <g id="campW2" transform="translate(0 -4)"><use href="#poolArt" style="opacity:var(--wglow);mix-blend-mode:screen"/><circle id="fireG2" cx="246" cy="152" r="52" fill="url(#fireglow)" opacity="0" style="transition:opacity 1s;mix-blend-mode:screen"/><use href="#fFlames" style="mix-blend-mode:screen;opacity:calc(var(--wglow)*.5)"/></g>
-    </svg>
-    <div class="hud" id="hud"><div class="hdate" id="hDate"></div><div class="htask" id="hTask"></div><div class="htimer" id="hTimer"></div><div class="hsub" id="hSub"></div></div>
-    <button class="wxchip" id="wxChip" aria-haspopup="true"></button>
-    <div class="wxpick" id="wxPick" hidden></div>
-    <div class="sceneCap"><span id="capL"></span><span id="capR"></span></div>
-  </div></div>
-
-  <div class="ctl" id="ctl"></div>
-
-  <nav role="tablist" aria-label="Разделы">
-    <button role="tab" id="tab-today" aria-selected="true" data-tab="today">Сегодня</button>
-    <button role="tab" id="tab-put" aria-selected="false" data-tab="put">Путь</button>
-    <button role="tab" id="tab-forest" aria-selected="false" data-tab="forest">Лес</button>
-    <button role="tab" id="tab-awards" aria-selected="false" data-tab="awards">Награды</button>
-    <button role="tab" id="tab-diary" aria-selected="false" data-tab="diary">Дневник</button>
-  </nav>
-
-  <main id="view"></main>
+  <main class="main" id="view" tabindex="-1"></main>
+  <nav class="tabbar" id="tabNav" aria-label="Разделы"></nav>
 </div>
-
+<div id="timerbar"></div>
 <div class="modal" id="modal" hidden></div>
-<div class="celeb" id="celeb" hidden></div>
-<div class="toast" id="toast" hidden></div>
-<script src="js/plan.js?v=2"></script>
-<script src="js/app.js?v=6"></script>
+<div id="toast"></div>
+<noscript><p style="padding:24px">Для работы INWARD нужен включённый JavaScript.</p></noscript>
+<script src="js/plan.js?v=20"></script>
+<script src="js/scene.js?v=20"></script>
+<script src="js/app.js?v=20"></script>
 </body>
 </html>
