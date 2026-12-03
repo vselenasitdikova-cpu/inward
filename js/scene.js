@@ -3,19 +3,16 @@
 var SCENE=(function(){
 "use strict";
 
-/* Знак: овальный вихрь из трёх сужающихся штрихов */
-function mark(color){
-  var c=color||"currentColor",segs=[[0,2.1,3.2],[2.1,4.1,2.3],[4.1,5.9,1.4]],h="";
-  segs.forEach(function(s){
-    var d="",i,n=24;
-    for(i=0;i<=n;i++){
-      var t=s[0]*Math.PI+(s[1]-s[0])*Math.PI*i/n,r=13.2-t*1.05;
-      var x=16+r*Math.cos(t),y=16+r*Math.sin(t)*.8;
-      d+=(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2);
-    }
-    h+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+s[2]+'" stroke-linecap="round" stroke-linejoin="round"/>';
-  });
-  return '<svg viewBox="0 0 32 32" aria-hidden="true">'+h+'</svg>';
+/* Знак INWARD: ровная спираль к центру (2,6 витка). badge — кремовая спираль на зелёной плашке. */
+function spiralD(cx,cy,r0,turns,shrink){
+  var d="",n=160,i;
+  for(i=0;i<=n;i++){var t=i/n*turns*2*Math.PI,r=r0-r0*shrink*i/n;d+=(i?"L":"M")+(cx+r*Math.cos(t-Math.PI/2)).toFixed(2)+" "+(cy+r*Math.sin(t-Math.PI/2)).toFixed(2)}
+  return d;
+}
+function mark(color,badge){
+  var c=color||"currentColor";
+  if(badge)return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#5B7F52"/><path d="'+spiralD(16,16,10.6,2.6,.86)+'" fill="none" stroke="#F9F6EE" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+spiralD(16,16,13.3,2.6,.86)+'" fill="none" stroke="'+c+'" stroke-width="2.4" stroke-linecap="round"/></svg>';
 }
 
 /* Девушка: тёмное каре, свободный свитер, зелёные брюки. Начало координат — между ступнями. */

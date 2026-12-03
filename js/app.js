@@ -304,7 +304,7 @@ function nextCeleb(){
 /* ================= Рендер: каркас ================= */
 const TABS=[["today","Сегодня"],["plan","План"],["notes","Записи"],["review","Итоги"]];
 function shell(){
-  const mk=SCENE.mark("currentColor")+"<span>INWARD</span>";
+  const mk=SCENE.mark("",true)+"<span>INWARD</span>";
   $("brandSide").innerHTML=mk;$("brandTop").innerHTML=mk;
   $("topGear").innerHTML=ic("settings");
   $("sideNav").innerHTML=TABS.map(t=>'<button class="navbtn" data-act="go" data-tab="'+t[0]+'">'+ic(t[0])+t[1]+'</button>').join("");
